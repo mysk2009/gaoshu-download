@@ -1,331 +1,2206 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大学数学学科题目推荐系统 · 下载</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --ink:#0f1a2b; --ink2:#3d4d63; --ink3:#71829a;
-    --line:#e3eaf3; --bg:#f7fafd; --card:#fff;
-    --brand:#1c4f8f; --brand2:#2f7fd1; --accent:#0ea5a5;
-    --win:#2f7fd1; --mac:#6b7d92;
-  }
-  html{scroll-behavior:smooth}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg); color:var(--ink); line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d24">
+  <meta name="description" content="大学数学学科题目推荐系统 Windows 版下载、安装说明与 macOS 版本进度。">
+  <title>下载 · 大学数学学科题目推荐系统</title>
+  <style>
+    :root {
+      --navy: #101d24;
+      --navy-2: #172a33;
+      --ink: #17242a;
+      --body: #526168;
+      --muted: #718087;
+      --line: #dfe5e3;
+      --line-strong: #cbd4d1;
+      --paper: #f4f5f1;
+      --white: #ffffff;
+      --teal: #267b78;
+      --teal-dark: #195d5b;
+      --teal-pale: #e8f2ef;
+      --amber: #95651c;
+      --amber-pale: #fbf4e7;
+      --blue: #366a91;
+      --blue-pale: #edf3f8;
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(18, 35, 42, .10);
+    }
 
-  /* 顶部 */
-  header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;gap:12px;height:62px}
-  .logo{
-    width:34px;height:34px;border-radius:9px;flex:none;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-weight:700;font-size:16px;
-  }
-  .nav .name{font-weight:650;font-size:15px;letter-spacing:.2px}
-  .nav .pill{
-    margin-left:auto;font-size:12px;font-weight:600;
-    background:#eaf3ff;color:var(--brand);border-radius:99px;padding:4px 11px;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Hero */
-  .hero{padding:64px 0 44px;text-align:center}
-  .hero .tag{
-    display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.4px;
-    color:var(--accent);background:#e6f7f7;border-radius:99px;padding:5px 14px;margin-bottom:20px;
-  }
-  .hero h1{
-    font-size:clamp(26px,4.4vw,42px);line-height:1.25;font-weight:700;
-    letter-spacing:-.5px;margin-bottom:16px;
-  }
-  .hero h1 em{
-    font-style:normal;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{font-size:clamp(14px,1.9vw,16.5px);color:var(--ink2);max-width:620px;margin:0 auto 28px}
-  .facts{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:6px;
-  }
-  .fact{
-    display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);
-    background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;
-  }
-  .fact b{color:var(--ink);font-weight:650}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
 
-  /* 平台卡片 */
-  .platforms{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0 10px}
-  @media(max-width:760px){.platforms{grid-template-columns:1fr}}
+    body {
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-  .pcard{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:28px 26px 26px;position:relative;overflow:hidden;
-    transition:.2s;display:flex;flex-direction:column;
-  }
-  .pcard:hover{box-shadow:0 12px 34px rgba(15,26,43,.09);transform:translateY(-2px)}
-  .pcard::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,var(--win),var(--brand2));
-  }
-  .pcard.mac::before{background:linear-gradient(90deg,var(--mac),#9aabbd)}
-  .pcard .os{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .pcard .os svg{width:24px;height:24px}
-  .pcard h3{font-size:17.5px;font-weight:650}
-  .pcard .ver{font-size:12.5px;color:var(--ink3);margin-bottom:18px}
-  .pcard .desc{font-size:13.5px;color:var(--ink2);margin-bottom:20px;flex:1}
+    a {
+      color: inherit;
+    }
 
-  .dl{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    text-decoration:none;background:var(--brand);color:#fff;
-    font-size:15.5px;font-weight:650;padding:15px;border-radius:11px;
-    transition:.18s;letter-spacing:.3px;
-  }
-  .dl:hover{background:#163f73;box-shadow:0 8px 22px rgba(28,79,143,.26)}
-  .dl.ghost{
-    background:#fff;color:var(--brand);border:1.5px solid #cadcf0;
-    font-size:13.5px;font-weight:600;padding:11px;margin-top:9px;
-  }
-  .dl.ghost:hover{background:#f4f9ff;box-shadow:none}
-  .dl.soon{
-    background:#eef2f7;color:var(--ink3);cursor:not-allowed;
-    font-size:14px;padding:14px;
-  }
-  .dl.soon:hover{background:#eef2f7;box-shadow:none}
-  .under{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:10px}
-  .badge{
-    position:absolute;top:18px;right:18px;font-size:11px;font-weight:650;
-    background:#fff4e5;color:#a3701a;border-radius:99px;padding:3px 10px;
-  }
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* 说明区块 */
-  section.block{padding:46px 0 0}
-  .block h2{
-    font-size:20px;font-weight:680;margin-bottom:6px;letter-spacing:-.2px;
-  }
-  .block .lead{font-size:13.5px;color:var(--ink3);margin-bottom:22px}
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(38, 123, 120, .35);
+      outline-offset: 3px;
+    }
 
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-  .step{
-    background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;
-  }
-  .step .n{
-    width:26px;height:26px;border-radius:50%;background:#eaf3ff;color:var(--brand);
-    font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;
-    margin-bottom:12px;
-  }
-  .step b{display:block;font-size:14px;margin-bottom:6px}
-  .step p{font-size:13px;color:var(--ink2)}
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
 
-  .warnbox{
-    background:#fffbf2;border:1px solid #ffe2ae;border-radius:13px;
-    padding:19px 21px;margin-bottom:14px;
-  }
-  .warnbox.macbox{background:#f4f7fb;border-color:#d8e2ee}
-  .warnbox .wt{
-    display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;
-    color:#8a5f10;margin-bottom:9px;
-  }
-  .warnbox.macbox .wt{color:#3d5570}
-  .warnbox p{font-size:13.2px;color:#6b5527}
-  .warnbox.macbox p{color:#4a5f78}
-  .warnbox kbd{
-    background:#fff;border:1px solid #e0d3ae;border-radius:5px;
-    padding:1px 6px;font-size:12.5px;font-weight:600;font-family:inherit;
-  }
-  .warnbox.macbox kbd{background:#fff;border-color:#d8e2ee}
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 9px 14px;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 6px;
+      transform: translateY(-150%);
+    }
 
-  details{
-    background:#fff;border:1px solid var(--line);border-radius:12px;
-    padding:16px 19px;margin-bottom:10px;
-  }
-  details summary{
-    font-size:14px;font-weight:600;cursor:pointer;list-style:none;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";color:var(--ink3);font-weight:400;font-size:17px}
-  details[open] summary::after{content:"−"}
-  details p{font-size:13.2px;color:var(--ink2);margin-top:11px;padding-top:11px;border-top:1px solid var(--line)}
+    .skip-link:focus {
+      transform: translateY(0);
+    }
 
-  footer{
-    margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line);
-    text-align:center;font-size:12.5px;color:var(--ink3);
-  }
-  footer a{color:var(--brand);text-decoration:none}
-  footer a:hover{text-decoration:underline}
-</style>
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid rgba(203, 212, 209, .8);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      min-height: 72px;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: max-content;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 9px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16);
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: 1.2;
+    }
+
+    .brand-copy strong {
+      font-size: 15px;
+      letter-spacing: .02em;
+    }
+
+    .brand-copy span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+    }
+
+    .nav-links a {
+      color: #44545b;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: 10px;
+      padding: 9px 13px;
+      color: var(--ink) !important;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: var(--white);
+    }
+
+    .nav-action::before {
+      width: 6px;
+      height: 6px;
+      content: "";
+      background: #43a075;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(67, 160, 117, .12);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--navy);
+      border-bottom: 1px solid #26373d;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0 0 0 58%;
+      content: "";
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .13) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+      mask-image: linear-gradient(90deg, transparent, #000 38%);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.07fr) minmax(430px, .93fr);
+      align-items: center;
+      gap: clamp(42px, 6vw, 88px);
+      min-height: 610px;
+      padding: 76px 0 78px;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+      animation: rise-in .55s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #80c8c0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 620px;
+      margin-top: 18px;
+      font-size: clamp(42px, 5.2vw, 70px);
+      font-weight: 720;
+      letter-spacing: -.048em;
+      line-height: 1.08;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: #b9d9d4;
+      font-family: Georgia, "Songti SC", "SimSun", serif;
+      font-size: .82em;
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+
+    .hero-lead {
+      max-width: 580px;
+      margin-top: 24px;
+      color: #b8c5c9;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 31px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
+    }
+
+    .button svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+    }
+
+    .button.secondary {
+      color: #e7eeed;
+      background: transparent;
+      border-color: #40535a;
+    }
+
+    .button.secondary:hover {
+      background: rgba(255, 255, 255, .05);
+      border-color: #64767c;
+      box-shadow: none;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 27px;
+      color: #8fa1a7;
+      font-size: 12px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta span::before {
+      width: 4px;
+      height: 4px;
+      content: "";
+      background: #6eb8af;
+      border-radius: 50%;
+    }
+
+    .product-visual {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      justify-self: end;
+      animation: rise-in .7s .1s ease both;
+    }
+
+    .product-visual::after {
+      position: absolute;
+      right: -10px;
+      bottom: -22px;
+      z-index: -1;
+      width: 70%;
+      height: 65%;
+      content: "";
+      background: #1e8b83;
+      opacity: .22;
+      filter: blur(54px);
+    }
+
+    .app-window {
+      overflow: hidden;
+      color: var(--ink);
+      background: #f8f9f6;
+      border: 1px solid rgba(215, 226, 223, .65);
+      border-radius: 13px;
+      box-shadow: 0 30px 74px rgba(0, 0, 0, .34);
+    }
+
+    .app-bar {
+      display: flex;
+      height: 34px;
+      align-items: center;
+      gap: 6px;
+      padding: 0 13px;
+      background: #f0f2ee;
+      border-bottom: 1px solid #dce2df;
+    }
+
+    .app-dot {
+      width: 7px;
+      height: 7px;
+      background: #c4ccc9;
+      border-radius: 50%;
+    }
+
+    .app-title {
+      margin-left: 7px;
+      color: #81908d;
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr);
+      min-height: 382px;
+    }
+
+    .app-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 9px;
+      background: var(--navy-2);
+    }
+
+    .rail-logo {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      margin-bottom: 11px;
+      place-items: center;
+      color: var(--white);
+      border: 1px solid #4b5f65;
+      border-radius: 6px;
+      font-family: Georgia, serif;
+      font-size: 17px;
+    }
+
+    .rail-item {
+      width: 29px;
+      height: 25px;
+      border-radius: 5px;
+      background: #30434a;
+    }
+
+    .rail-item.active {
+      background: #74beb5;
+    }
+
+    .app-main {
+      min-width: 0;
+      padding: 23px 24px 21px;
+    }
+
+    .app-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-heading small {
+      display: block;
+      color: #86938f;
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    .app-heading strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .app-level {
+      padding: 4px 8px;
+      color: #216e6b;
+      background: #e7f2ef;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .recommend-card {
+      margin-top: 19px;
+      padding: 17px;
+      background: var(--white);
+      border: 1px solid #dfe5e2;
+      border-radius: 9px;
+      box-shadow: 0 7px 18px rgba(27, 46, 52, .05);
+    }
+
+    .recommend-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .recommend-top span {
+      color: #7b8986;
+      font-size: 9px;
+    }
+
+    .recommend-top b {
+      color: #a56521;
+      font-size: 9px;
+    }
+
+    .question-lines {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .question-lines i {
+      display: block;
+      height: 6px;
+      background: #e4e9e7;
+      border-radius: 2px;
+    }
+
+    .question-lines i:nth-child(1) {
+      width: 92%;
+    }
+
+    .question-lines i:nth-child(2) {
+      width: 74%;
+    }
+
+    .mini-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .mini-options span {
+      padding: 7px 8px;
+      color: #667570;
+      background: #f5f7f4;
+      border: 1px solid #e3e8e5;
+      border-radius: 5px;
+      font-size: 8px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .progress-card {
+      padding: 13px;
+      background: var(--white);
+      border: 1px solid #dfe5e2;
+      border-radius: 8px;
+    }
+
+    .progress-card span {
+      display: block;
+      color: #7b8885;
+      font-size: 8px;
+    }
+
+    .progress-card strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .bars {
+      display: flex;
+      height: 43px;
+      align-items: flex-end;
+      gap: 5px;
+      margin-top: 13px;
+      padding-top: 5px;
+      border-bottom: 1px solid #e3e7e5;
+    }
+
+    .bars i {
+      width: 8px;
+      background: #8dc8c0;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bars i:nth-child(1) { height: 28%; }
+    .bars i:nth-child(2) { height: 44%; }
+    .bars i:nth-child(3) { height: 35%; background: #c8d5d1; }
+    .bars i:nth-child(4) { height: 68%; }
+    .bars i:nth-child(5) { height: 53%; background: #c8d5d1; }
+    .bars i:nth-child(6) { height: 82%; background: #267b78; }
+    .bars i:nth-child(7) { height: 63%; }
+    .bars i:nth-child(8) { height: 91%; background: #267b78; }
+
+    .main {
+      background: var(--paper);
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      max-width: 720px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 730;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      max-width: 430px;
+      color: var(--body);
+      font-size: 14px;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .platform-card {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .platform-card.windows {
+      box-shadow: 0 12px 34px rgba(27, 45, 51, .07);
+    }
+
+    .platform-card.mac {
+      background: #f7f8f5;
+      border-style: dashed;
+    }
+
+    .platform-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .platform-name {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .platform-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: var(--teal);
+      background: var(--teal-pale);
+      border: 1px solid #d6e7e3;
+      border-radius: 9px;
+    }
+
+    .platform-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .platform-name h3 {
+      font-size: 20px;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+
+    .platform-name p {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      color: #2b7655;
+      background: #edf7f1;
+      border: 1px solid #d9ecdf;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      width: 5px;
+      height: 5px;
+      content: "";
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .status.pending {
+      color: #746f66;
+      background: #eeefeb;
+      border-color: #dfe1dc;
+    }
+
+    .platform-desc {
+      min-height: 54px;
+      margin: 22px 0;
+      color: var(--body);
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 21px;
+    }
+
+    .specs span {
+      padding: 5px 9px;
+      color: #5c6a70;
+      background: #f2f5f3;
+      border: 1px solid #e5eae7;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .download-button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 17px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--teal);
+      border-radius: 8px;
+      transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .download-button:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 10px 24px rgba(37, 105, 102, .20);
+      transform: translateY(-1px);
+    }
+
+    .download-button span {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .download-button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .download-button small {
+      color: #cbe4df;
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    .alt-download {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .alt-download a {
+      color: var(--teal);
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .alt-download a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .arch-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 21px;
+    }
+
+    .arch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid #dfe4e1;
+      border-radius: 7px;
+    }
+
+    .arch-item span {
+      color: #536067;
+      font-size: 12px;
+    }
+
+    .arch-item b {
+      color: #7d8582;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .build-button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: auto;
+      color: #737d79;
+      background: #ecefeb;
+      border: 1px solid #dde2de;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .build-button::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: #a5aea9;
+      border-radius: 50%;
+    }
+
+    .build-note {
+      margin-top: 10px;
+      color: #8a918e;
+      font-size: 10.5px;
+      text-align: center;
+    }
+
+    .install-panel {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 62px;
+      padding: 54px 0 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .install-intro h2 {
+      margin-top: 10px;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .install-intro p {
+      margin-top: 15px;
+      color: var(--body);
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    .install-steps {
+      display: grid;
+      gap: 0;
+      counter-reset: install-step;
+    }
+
+    .install-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 18px;
+      min-height: 106px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      counter-increment: install-step;
+    }
+
+    .install-step:first-child {
+      padding-top: 6px;
+    }
+
+    .install-step:last-child {
+      border-bottom: 0;
+    }
+
+    .install-step::before {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      content: counter(install-step, decimal-leading-zero);
+      color: var(--teal);
+      background: var(--teal-pale);
+      border-radius: 50%;
+      place-items: center;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .install-step h3 {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .install-step p {
+      margin-top: 5px;
+      color: var(--body);
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .install-step code {
+      padding: 1px 5px;
+      color: #39474d;
+      background: #e9edeb;
+      border-radius: 3px;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: .92em;
+    }
+
+    .warning-section {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .warning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+
+    .notice-card {
+      min-width: 0;
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .notice-card.windows-notice {
+      background: var(--amber-pale);
+      border-color: #eadcc1;
+    }
+
+    .notice-card.mac-notice {
+      background: var(--blue-pale);
+      border-color: #d8e4ed;
+    }
+
+    .notice-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--amber);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .mac-notice .notice-label {
+      color: var(--blue);
+    }
+
+    .notice-label svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .notice-card h3 {
+      margin-top: 17px;
+      font-size: 20px;
+      letter-spacing: -.02em;
+      line-height: 1.35;
+    }
+
+    .dialog-quote {
+      margin-top: 12px;
+      padding-left: 12px;
+      color: #66553a;
+      border-left: 2px solid #c69a50;
+      font-size: 12.5px;
+    }
+
+    .mac-notice .dialog-quote {
+      color: #4f6578;
+      border-left-color: #6d91ac;
+    }
+
+    .notice-flow {
+      display: grid;
+      gap: 0;
+      margin-top: 20px;
+    }
+
+    .notice-step {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid rgba(149, 101, 28, .16);
+    }
+
+    .mac-notice .notice-step {
+      border-top-color: rgba(54, 106, 145, .15);
+    }
+
+    .notice-step:last-child {
+      border-bottom: 1px solid rgba(149, 101, 28, .16);
+    }
+
+    .mac-notice .notice-step:last-child {
+      border-bottom-color: rgba(54, 106, 145, .15);
+    }
+
+    .notice-step b {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      color: #7d571a;
+      background: rgba(255, 255, 255, .66);
+      border-radius: 50%;
+      place-items: center;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9px;
+    }
+
+    .mac-notice .notice-step b {
+      color: #315f80;
+    }
+
+    .notice-step p {
+      color: #6a5a42;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .mac-notice .notice-step p {
+      color: #506678;
+    }
+
+    .key {
+      display: inline-block;
+      margin: 0 1px;
+      padding: 1px 6px;
+      color: #3b4e5a;
+      background: var(--white);
+      border: 1px solid #cfdadf;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      font-size: .91em;
+      font-weight: 650;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .method {
+      margin-top: 18px;
+    }
+
+    .method h4 {
+      color: #38576d;
+      font-size: 12.5px;
+    }
+
+    .method p {
+      margin-top: 7px;
+      color: #506678;
+      font-size: 12.5px;
+      line-height: 1.85;
+    }
+
+    .version-check {
+      margin-top: 21px;
+      padding: 15px;
+      background: rgba(255, 255, 255, .65);
+      border: 1px solid #d2dfe8;
+      border-radius: 8px;
+    }
+
+    .version-check h4 {
+      color: #2f526b;
+      font-size: 12.5px;
+    }
+
+    .version-check p {
+      margin-top: 6px;
+      color: #587082;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .chip-row span {
+      padding: 5px 8px;
+      color: #365e79;
+      background: #f8fbfd;
+      border: 1px solid #d7e3eb;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 650;
+    }
+
+    .update-block {
+      overflow: hidden;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .update-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+    }
+
+    .update-intro {
+      padding: 43px 40px;
+      background: #162832;
+      border-right: 1px solid #2b3c43;
+    }
+
+    .update-intro .eyebrow {
+      color: #75bfb7;
+    }
+
+    .update-intro h2 {
+      margin-top: 15px;
+      font-size: 32px;
+      letter-spacing: -.035em;
+      line-height: 1.22;
+    }
+
+    .update-intro p {
+      margin-top: 15px;
+      color: #a9b8bc;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .update-list {
+      display: grid;
+      align-content: center;
+      padding: 19px 37px;
+    }
+
+    .update-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 17px;
+      padding: 22px 0;
+      border-bottom: 1px solid #2b3d44;
+    }
+
+    .update-item:last-child {
+      border-bottom: 0;
+    }
+
+    .update-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      color: #9ad6cf;
+      border: 1px solid #3c5359;
+      border-radius: 8px;
+      place-items: center;
+    }
+
+    .update-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .update-item h3 {
+      font-size: 14px;
+    }
+
+    .update-item p {
+      margin-top: 5px;
+      color: #a5b4b8;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .trust-card {
+      min-width: 0;
+      padding: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .trust-index {
+      color: #9aa5a1;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+
+    .trust-card h3 {
+      margin-top: 14px;
+      font-size: 16px;
+    }
+
+    .trust-card p {
+      margin-top: 7px;
+      color: var(--body);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .trust-card a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 14px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .trust-card a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .faq-section {
+      padding-top: 0;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 64px;
+      padding-top: 46px;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-title h2 {
+      font-size: 28px;
+      letter-spacing: -.03em;
+    }
+
+    .faq-title p {
+      margin-top: 10px;
+      color: var(--body);
+      font-size: 12.5px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    summary {
+      position: relative;
+      padding: 19px 38px 19px 0;
+      cursor: pointer;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      position: absolute;
+      top: 50%;
+      right: 4px;
+      width: 17px;
+      height: 17px;
+      content: "+";
+      color: var(--teal);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 16px;
+      text-align: center;
+      transform: translateY(-50%);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      padding: 0 40px 20px 0;
+      color: var(--body);
+      font-size: 12.5px;
+      line-height: 1.85;
+    }
+
+    .site-footer {
+      color: #9eafb4;
+      background: var(--navy);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+      padding: 42px 0;
+      border-bottom: 1px solid #2a3b42;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .footer-brand .brand-mark {
+      width: 34px;
+      height: 34px;
+      color: var(--navy);
+      background: #c5dcd7;
+      font-size: 22px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: #edf2f1;
+      font-size: 13px;
+    }
+
+    .footer-brand span {
+      display: block;
+      margin-top: 3px;
+      color: #83969c;
+      font-size: 10.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+      font-size: 11.5px;
+    }
+
+    .footer-links a {
+      color: #c1cfd1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 0 28px;
+      color: #73868c;
+      font-size: 10.5px;
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding-top: 66px;
+      }
+
+      .hero-copy {
+        max-width: 720px;
+      }
+
+      .product-visual {
+        width: min(620px, 100%);
+        max-width: none;
+        justify-self: start;
+      }
+
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .platform-card {
+        padding: 28px;
+      }
+
+      .platform-desc {
+        min-height: 0;
+      }
+
+      .install-panel {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .warning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .update-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .update-intro {
+        border-right: 0;
+        border-bottom: 1px solid #2b3c43;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 32px, 1180px);
+      }
+
+      html {
+        scroll-padding-top: 76px;
+      }
+
+      .nav {
+        min-height: 64px;
+      }
+
+      .brand-copy span,
+      .nav-links a:not(.nav-action) {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 0;
+      }
+
+      .nav-action {
+        margin-left: 0;
+      }
+
+      .section {
+        padding: 66px 0;
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 26px;
+      }
+
+      .section-head p {
+        margin-top: 13px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-section {
+        padding-top: 0;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .footer-bottom {
+        display: block;
+      }
+
+      .footer-bottom span {
+        display: block;
+        margin-top: 5px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: calc(100% - 28px);
+      }
+
+      .site-header {
+        background: rgba(255, 255, 255, .97);
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+      }
+
+      .brand-copy strong {
+        max-width: 182px;
+        overflow: hidden;
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .nav-action {
+        padding: 8px 9px;
+        font-size: 11px !important;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        gap: 39px;
+        padding: 50px 0 55px;
+      }
+
+      .hero h1 {
+        margin-top: 15px;
+        font-size: clamp(36px, 11.5vw, 46px);
+        line-height: 1.12;
+      }
+
+      .hero h1 span {
+        margin-top: 4px;
+      }
+
+      .hero-lead {
+        margin-top: 19px;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-meta {
+        gap: 7px 15px;
+        margin-top: 21px;
+        font-size: 10.5px;
+      }
+
+      .product-visual {
+        width: 100%;
+      }
+
+      .app-window {
+        border-radius: 10px;
+      }
+
+      .app-body {
+        grid-template-columns: 45px minmax(0, 1fr);
+        min-height: 300px;
+      }
+
+      .app-rail {
+        gap: 8px;
+        padding: 14px 7px;
+      }
+
+      .rail-logo {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 7px;
+        font-size: 15px;
+      }
+
+      .rail-item {
+        width: 24px;
+        height: 20px;
+      }
+
+      .app-main {
+        padding: 17px 14px 15px;
+      }
+
+      .app-heading strong {
+        font-size: 14px;
+      }
+
+      .recommend-card {
+        margin-top: 14px;
+        padding: 12px;
+      }
+
+      .mini-options {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-options span:nth-child(4) {
+        display: none;
+      }
+
+      .progress-row {
+        gap: 7px;
+        margin-top: 9px;
+      }
+
+      .progress-card {
+        padding: 9px;
+      }
+
+      .progress-card strong {
+        font-size: 15px;
+      }
+
+      .bars {
+        height: 33px;
+      }
+
+      .section-head h2,
+      .install-intro h2 {
+        font-size: 28px;
+      }
+
+      .platform-card {
+        padding: 21px;
+      }
+
+      .platform-top {
+        align-items: flex-start;
+      }
+
+      .platform-icon {
+        width: 38px;
+        height: 38px;
+      }
+
+      .platform-name h3 {
+        font-size: 18px;
+      }
+
+      .platform-name p {
+        font-size: 10px;
+      }
+
+      .status {
+        padding: 4px 7px;
+        font-size: 9px;
+      }
+
+      .platform-desc {
+        margin: 18px 0;
+        font-size: 12.5px;
+      }
+
+      .download-button {
+        min-height: 54px;
+      }
+
+      .download-button small {
+        display: none;
+      }
+
+      .alt-download {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .notice-card {
+        padding: 22px;
+      }
+
+      .notice-card h3 {
+        font-size: 18px;
+      }
+
+      .update-intro {
+        padding: 31px 24px;
+      }
+
+      .update-intro h2 {
+        font-size: 28px;
+      }
+
+      .update-list {
+        padding: 12px 23px;
+      }
+
+      .update-item {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 13px;
+        padding: 19px 0;
+      }
+
+      .update-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .trust-card {
+        padding: 21px;
+      }
+
+      .faq-layout {
+        padding-top: 34px;
+      }
+
+      summary {
+        font-size: 13px;
+      }
+
+      details p {
+        padding-right: 10px;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+
+      .footer-main {
+        padding: 34px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
-<header>
-  <div class="wrap nav">
-    <div class="logo">∫</div>
-    <div class="name">大学数学学科题目推荐系统</div>
-    <div class="pill">v2.0</div>
-  </div>
-</header>
-
-<div class="wrap hero">
-  <div class="tag">支持在线更新 · 装一次不用再装</div>
-  <h1>按你的掌握状态，<em>推荐该练的题</em></h1>
-  <p>同济八版上册 · 344 道题 · 考研真题与竞赛真题 · 教师端与学生端共用一套题库。<br>题库和作答记录全部保存在你自己的电脑上。</p>
-  <div class="facts">
-    <div class="fact"><span>📚</span><b>344</b> 道题</div>
-    <div class="fact"><span>🎯</span><b>L0–L5</b> 六档难度</div>
-    <div class="fact"><span>🔄</span>在线更新 · 每次几百 KB</div>
-    <div class="fact"><span>🔒</span>数据不出本机</div>
-  </div>
-</div>
-
-<div class="wrap platforms">
-
-  <div class="pcard">
-    <div class="os">
-      <svg viewBox="0 0 24 24" fill="#2f7fd1"><path d="M3 5.5l7.5-1v7H3v-6zm8.5-1.1L21 3v8.5h-9.5V4.4zM3 12.5h7.5v7L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-      <h3>Windows</h3>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#" aria-label="大学数学学科题目推荐系统首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-copy">
+          <strong>大学数学学科题目推荐系统</strong>
+          <span>GAOSHU DESKTOP</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#download">下载</a>
+        <a href="#install">安装说明</a>
+        <a href="#updates">更新机制</a>
+        <a class="nav-action" href="#download">v2.0 · Windows 可用</a>
+      </nav>
     </div>
-    <div class="ver">Windows 10 / 11 · 64 位</div>
-    <div class="desc">完整功能版：题库筛选、练习单、答题判分、个人档案、AI 讲解、批量导入（Excel / CSV / PDF / 扫描件）。</div>
-    <a class="dl" href="GaoshuTiku-Setup.exe">下载 v2.0 安装版 · 153.4 MB</a>
-    <a class="dl ghost" href="https://github.com/mysk2009/gaoshu-download/releases/latest/download/GaoshuTiku-Setup.exe">主按钮太慢？走 GitHub 高速通道</a>
-    <p class="under">两个按钮是同一个包，哪个快用哪个</p>
-  </div>
+  </header>
 
-  <div class="pcard mac">
-    <span class="badge">实验版</span>
-    <div class="os">
-      <svg viewBox="0 0 24 24" fill="#6b7d92"><path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.6-1-2.7-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9.1-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"/></svg>
-      <h3>macOS</h3>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Desktop 2.0 · 为大学数学练习而作</div>
+          <h1 id="hero-title">
+            把大学数学，
+            <span>练得更清楚。</span>
+          </h1>
+          <p class="hero-lead">
+            按掌握状态推荐下一道题，把练习、判分、错题与学习记录放在一个安静、专注的桌面空间里。
+            题库与作答数据保留在本机。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="GaoshuTiku-Setup.exe" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                <path d="M4 17v3h16v-3"></path>
+              </svg>
+              下载 Windows 版
+            </a>
+            <a class="button secondary" href="#platforms">查看所有平台</a>
+          </div>
+          <div class="hero-meta" aria-label="版本信息">
+            <span>v2.0</span>
+            <span>Windows 10 / 11 · 64 位</span>
+            <span>153.4 MB</span>
+            <span>344 道题</span>
+          </div>
+        </div>
+
+        <div class="product-visual" aria-label="软件界面预览" role="img">
+          <div class="app-window">
+            <div class="app-bar" aria-hidden="true">
+              <i class="app-dot"></i>
+              <i class="app-dot"></i>
+              <i class="app-dot"></i>
+              <span class="app-title">Gaoshu Desktop / 今日练习</span>
+            </div>
+            <div class="app-body">
+              <div class="app-rail" aria-hidden="true">
+                <div class="rail-logo">∫</div>
+                <i class="rail-item active"></i>
+                <i class="rail-item"></i>
+                <i class="rail-item"></i>
+                <i class="rail-item"></i>
+              </div>
+              <div class="app-main">
+                <div class="app-heading">
+                  <div>
+                    <small>TODAY / 11.29</small>
+                    <strong>今日推荐练习</strong>
+                  </div>
+                  <span class="app-level">L3 · 进阶</span>
+                </div>
+                <div class="recommend-card">
+                  <div class="recommend-top">
+                    <span>第 08 题 · 定积分应用</span>
+                    <b>推荐度 92%</b>
+                  </div>
+                  <div class="question-lines" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <div class="mini-options" aria-hidden="true">
+                    <span>A. 旋转体体积</span>
+                    <span>B. 曲线弧长</span>
+                    <span>C. 平面图形面积</span>
+                    <span>D. 平均值</span>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-card">
+                    <span>本周完成</span>
+                    <strong>24 题</strong>
+                  </div>
+                  <div class="progress-card">
+                    <span>掌握度</span>
+                    <strong>78%</strong>
+                    <div class="bars" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main">
+      <section class="section" id="download" aria-labelledby="download-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Download</div>
+              <h2 id="download-title">选择你的平台</h2>
+            </div>
+            <p>Windows 版现已可用。macOS 正在完成 Apple 芯片与 Intel 两个架构的打包，上线前不提供无效链接。</p>
+          </div>
+
+          <div class="download-grid" id="platforms">
+            <article class="platform-card windows" aria-labelledby="windows-title">
+              <div class="platform-top">
+                <div class="platform-name">
+                  <span class="platform-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 4.7 10.7 3.6v7.5H3V4.7Zm8.8-1.3L21 2v9.1h-9.2V3.4ZM3 12.2h7.7v7.5L3 18.6v-6.4Zm8.8 0H21v9.1l-9.2-1.4v-7.7Z"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 id="windows-title">Windows 版</h3>
+                    <p>DESKTOP FOR WINDOWS</p>
+                  </div>
+                </div>
+                <span class="status">可下载</span>
+              </div>
+
+              <p class="platform-desc">
+                完整题库、练习单、答题判分、个人档案与 AI 讲解，适用于 64 位 Windows 桌面环境。
+              </p>
+              <div class="specs" aria-label="Windows 版本信息">
+                <span>版本 v2.0</span>
+                <span>153.4 MB</span>
+                <span>Windows 10 / 11</span>
+                <span>64 位</span>
+              </div>
+
+              <a class="download-button" href="GaoshuTiku-Setup.exe" download>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                    <path d="M4 17v3h16v-3"></path>
+                  </svg>
+                  下载 Windows 安装包
+                </span>
+                <small>GaoshuTiku-Setup.exe</small>
+              </a>
+              <div class="alt-download">
+                <span>主线路速度不理想时，可使用备用通道下载同一个安装包</span>
+                <a href="https://github.com/mysk2009/gaoshu-download/releases/latest/download/GaoshuTiku-Setup.exe">GitHub 备用通道 ↗</a>
+              </div>
+            </article>
+
+            <article class="platform-card mac" aria-labelledby="mac-title">
+              <div class="platform-top">
+                <div class="platform-name">
+                  <span class="platform-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.6-1-2.7-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9.1-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 id="mac-title">macOS 版</h3>
+                    <p>DESKTOP FOR MAC</p>
+                  </div>
+                </div>
+                <span class="status pending">正在构建</span>
+              </div>
+
+              <p class="platform-desc">
+                与 Windows 版使用同一套题库和练习体验。两个安装包仍在构建，完成后将分别提供下载。
+              </p>
+              <div class="arch-list" aria-label="macOS 计划提供的版本">
+                <div class="arch-item">
+                  <span>Apple 芯片版</span>
+                  <b>arm64 · 构建中</b>
+                </div>
+                <div class="arch-item">
+                  <span>Intel 版</span>
+                  <b>x86_64 · 构建中</b>
+                </div>
+              </div>
+              <div class="build-button" role="status">安装包构建完成后开放下载</div>
+              <p class="build-note">此处没有占位下载链接，避免误下无效文件</p>
+            </article>
+          </div>
+
+          <div class="install-panel" id="install">
+            <div class="install-intro">
+              <div class="section-kicker">First Launch</div>
+              <h2>安装，只需三步</h2>
+              <p>安装过程不需要注册账号，也不会要求填写服务器地址。完成后即可进入桌面题库。</p>
+            </div>
+            <div class="install-steps">
+              <div class="install-step">
+                <div>
+                  <h3>双击安装包</h3>
+                  <p>下载完成后双击 <code>GaoshuTiku-Setup.exe</code>，按安装向导提示继续。</p>
+                </div>
+              </div>
+              <div class="install-step">
+                <div>
+                  <h3>使用默认安装路径</h3>
+                  <p>建议保留安装程序给出的默认目录，避免个别组件因为路径问题无法读取文件。</p>
+                </div>
+              </div>
+              <div class="install-step">
+                <div>
+                  <h3>首次启动约需 10 秒</h3>
+                  <p>从桌面图标启动软件。第一次打开需要完成初始化，之后启动会更快。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section warning-section" aria-labelledby="warning-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Before Opening</div>
+              <h2 id="warning-title">首次打开前，请先看这里</h2>
+            </div>
+            <p>未购买系统开发者签名的应用会被系统额外询问一次。Windows 与 macOS 的提示和放行方式不同，请按对应步骤操作。</p>
+          </div>
+
+          <div class="warning-grid">
+            <article class="notice-card windows-notice">
+              <div class="notice-label">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 4.7 10.7 3.6v7.5H3V4.7Zm8.8-1.3L21 2v9.1h-9.2V3.4ZM3 12.2h7.7v7.5L3 18.6v-6.4Zm8.8 0H21v9.1l-9.2-1.4v-7.7Z"></path>
+                </svg>
+                Windows SmartScreen
+              </div>
+              <h3>Windows 提示「Windows 已保护你的电脑」</h3>
+              <p class="dialog-quote">在安装包第一次运行时出现，按下面顺序操作：</p>
+              <div class="notice-flow">
+                <div class="notice-step">
+                  <b>1</b>
+                  <p>在提示窗口中点击 <span class="key">更多信息</span>。</p>
+                </div>
+                <div class="notice-step">
+                  <b>2</b>
+                  <p>点击窗口底部的 <span class="key">仍要运行</span>。</p>
+                </div>
+                <div class="notice-step">
+                  <b>3</b>
+                  <p>安装程序随后正常打开，按向导完成安装即可。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="notice-card mac-notice">
+              <div class="notice-label">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.6-1-2.7-3.6zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9.1-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"></path>
+                </svg>
+                macOS Gatekeeper
+              </div>
+              <h3>macOS 提示「无法验证开发者」</h3>
+              <p class="dialog-quote">版本上线后首次打开时，可从以下任一种方式放行：</p>
+              <div class="method">
+                <h4>方法一：按住 Control 打开</h4>
+                <p>按住 <span class="key">Control</span> 点应用图标（或右键）→ 选择 <span class="key">打开</span> → 在弹窗中再点一次 <span class="key">打开</span>。</p>
+              </div>
+              <div class="method">
+                <h4>方法二：从系统设置放行</h4>
+                <p>打开 <span class="key">系统设置</span> → <span class="key">隐私与安全性</span> → 找到被拦截的应用提示 → 点击 <span class="key">仍要打开</span>。</p>
+              </div>
+              <div class="version-check">
+                <h4>如何确认该下载哪个版本？</h4>
+                <p>点击苹果菜单 →「关于本机」→ 查看芯片信息：写着 M1 / M2 / M3 选 Apple 芯片版；写着 Intel 选 Intel 版。</p>
+                <div class="chip-row" aria-label="芯片版本对应">
+                  <span>M1 / M2 / M3 → arm64</span>
+                  <span>Intel → x86_64</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="updates" aria-labelledby="updates-title">
+        <div class="shell">
+          <div class="update-block">
+            <div class="update-grid">
+              <div class="update-intro">
+                <div class="eyebrow">Update System</div>
+                <h2 id="updates-title">更新，不打断学习</h2>
+                <p>软件内点击「检查更新」即可获取新版。安装一次之后，日常更新不必重新下载完整的 153.4 MB 安装包。</p>
+              </div>
+              <div class="update-list">
+                <div class="update-item">
+                  <span class="update-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                      <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                      <path d="M4 17v3h16v-3"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>通常只下载几百 KB</h3>
+                    <p>只更新发生变化的内容，无需反复下载完整安装包。</p>
+                  </div>
+                </div>
+                <div class="update-item">
+                  <span class="update-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                      <path d="M8 7h8a4 4 0 1 1 0 8H8a4 4 0 0 1 0-8Z"></path>
+                      <path d="m10 11 2 2 2-2"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>不会自动重启</h3>
+                    <p>更新完成后只提示刷新，由你决定何时进入新版，答题过程不会被中断。</p>
+                  </div>
+                </div>
+                <div class="update-item">
+                  <span class="update-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                      <path d="M4 5v5h5"></path>
+                      <path d="M5.4 14a7 7 0 1 0 1.2-7.4L4 10"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>失败自动回滚</h3>
+                    <p>更新文件逐个校验，下载或校验失败时恢复旧版，软件仍然可以正常使用。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="trust-grid">
+            <article class="trust-card">
+              <div class="trust-index">01 / LOCAL FIRST</div>
+              <h3>数据留在本机</h3>
+              <p>题库、作答记录与掌握度全部保存在你的电脑上，不上传至服务器。</p>
+            </article>
+            <article class="trust-card">
+              <div class="trust-index">02 / YOUR KEY</div>
+              <h3>AI 功能由你配置</h3>
+              <p>AI 讲解与识别功能需要你在设置中自行填写 API Key，调用量按所选服务商计费。</p>
+            </article>
+            <article class="trust-card">
+              <div class="trust-index">03 / MOBILE</div>
+              <h3>手机也能继续练</h3>
+              <p>在手机浏览器中打开，添加到主屏幕后即可像应用一样使用。</p>
+              <a href="https://gaoshu-mobile.onrender.com">打开手机版 ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" aria-labelledby="faq-title">
+        <div class="shell faq-layout">
+          <div class="faq-title">
+            <div class="section-kicker">FAQ</div>
+            <h2 id="faq-title">常见问题</h2>
+            <p>安装、数据与版本相关的几个说明。</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>安装完成后，数据保存到哪里？</summary>
+              <p>题库与作答记录保存在本机安装目录的数据文件夹中，不会上传。更换电脑前可手动备份该数据文件夹。</p>
+            </details>
+            <details>
+              <summary>Windows 版适用于哪些系统？</summary>
+              <p>当前 v2.0 安装包适用于 64 位 Windows 10 与 Windows 11。安装前请确认系统架构为 64 位。</p>
+            </details>
+            <details>
+              <summary>AI 讲解需要额外准备什么？</summary>
+              <p>需要在软件设置中填写你自己的 API Key。软件不内置 Key，也不会代收 AI 服务费用。</p>
+            </details>
+            <details>
+              <summary>macOS 版什么时候可以下载？</summary>
+              <p>Apple 芯片版（arm64）与 Intel 版（x86_64）正在构建。完成后会在本页开放对应下载，不提供占位链接。</p>
+            </details>
+          </div>
+        </div>
+      </section>
     </div>
-    <div class="ver">Apple 芯片 / Intel · 两个安装包</div>
-    <div class="desc">与 Windows 同一套题库和界面，支持同样的在线更新。首次打开需要手动放行一次（见下方说明）。</div>
-    <a class="dl soon" id="mac-dl" href="#">正在构建，稍后上线</a>
-    <p class="under">构建中 · 上线后这里会出现两个下载按钮</p>
-  </div>
+  </main>
 
-</div>
-
-<div class="wrap">
-
-  <section class="block">
-    <h2>Windows 安装步骤</h2>
-    <p class="lead">三步装完，之后改版只需点「检查更新」，几秒钟完成</p>
-    <div class="steps">
-      <div class="step">
-        <div class="n">1</div>
-        <b>双击安装包</b>
-        <p>下载完成后双击 <b>GaoshuTiku-Setup.exe</b>，按提示下一步。</p>
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <div>
+          <strong>大学数学学科题目推荐系统</strong>
+          <span>Gaoshu Desktop · v2.0</span>
+        </div>
       </div>
-      <div class="step">
-        <div class="n">2</div>
-        <b>保持默认路径</b>
-        <p>安装位置用默认的即可，不要选含中文的目录，避免个别组件读不到文件。</p>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <b>首次启动约 10 秒</b>
-        <p>桌面图标双击打开，第一次启动会慢一点，之后都很快。</p>
-      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#download">下载</a>
+        <a href="#install">安装说明</a>
+        <a href="#updates">更新机制</a>
+        <a href="https://gaoshu-mobile.onrender.com">手机版</a>
+      </nav>
     </div>
-  </section>
-
-  <section class="block">
-    <h2>第一次打开会被系统拦一下，这很正常</h2>
-    <p class="lead">程序没有购买苹果和微软的开发者证书（一年上千元），所以两个系统都会提示，但都不是病毒报告</p>
-
-    <div class="warnbox">
-      <div class="wt">🪟 Windows：显示「Windows 已保护你的电脑」</div>
-      <p>
-        点提示框里的 <kbd>更多信息</kbd>，再点 <kbd>仍要运行</kbd> 就能正常安装。<br>
-        如果被 Windows Defender 拦下，点「更多信息」→「仍要运行」；实在不行在「病毒和威胁防护」里把它加进排除项。
-      </p>
+    <div class="shell footer-bottom">
+      <span>题目版权归原作者与出版方所有 · 本软件仅用于个人学习与教学</span>
+      <span>更新于 2026-11-29</span>
     </div>
-
-    <div class="warnbox macbox">
-      <div class="wt">🍎 macOS：显示「无法打开，因为无法验证开发者」</div>
-      <p>
-        <b>方法一（推荐）</b>：在访达里找到图标，<b>按住 Control 点它</b>（或右键）→ 选「打开」→ 弹窗里再点一次「打开」。之后就能正常双击了。<br>
-        <b>方法二</b>：打开「系统设置」→「隐私与安全性」→ 往下找到被拦的提示 → 点「仍要打开」，输入密码确认。<br><br>
-        <b>下载哪个版本？</b> 苹果菜单 →「关于本机」→ 看芯片：写着 Apple M1/M2/M3 选 <b>Apple 芯片版</b>；写着 Intel 选 <b>Intel 版</b>。
-      </p>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>关于在线更新</h2>
-    <p class="lead">这是这一版最重要的变化</p>
-    <div class="steps">
-      <div class="step">
-        <div class="n">✓</div>
-        <b>以后不用重装</b>
-        <p>改界面、改判分逻辑、改推荐算法，只需要点一次「检查更新」，下载几百 KB 就完成，不再下载 153 MB。</p>
-      </div>
-      <div class="step">
-        <div class="n">✓</div>
-        <b>不会自己偷偷重启</b>
-        <p>下载完只提示「更新完成，请刷新」。什么时候用新版由你决定，答题中途不会被打断。</p>
-      </div>
-      <div class="step">
-        <div class="n">✓</div>
-        <b>失败了自动退回</b>
-        <p>下载文件会逐个校验，任何一个不对就整套放弃并恢复旧版，程序照常能用。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>常见问题</h2>
-    <p class="lead"></p>
-
-    <details>
-      <summary>软件会把我做的题上传到服务器吗？</summary>
-      <p>不会。题库、作答记录、掌握度全部存在你自己电脑的本地数据库里。只有你主动点「发布到班级」时，改动才会同步给指定班级的学生，且只传变化的那几道题。</p>
-    </details>
-
-    <details>
-      <summary>装完之后换电脑了怎么办？</summary>
-      <p>数据在本地，换电脑等于重新开始。如果需要带走记录，把安装目录下的 <b>data</b> 文件夹拷到新机器对应位置即可。</p>
-    </details>
-
-    <details>
-      <summary>AI 功能需要额外付费吗？</summary>
-      <p>软件本身不收费。AI 讲解、扫描件识别需要你自己在设置里填一个 API Key（智谱或 DeepSeek 都行），按你自己的用量计费，软件不经手你的 Key。</p>
-    </details>
-
-    <details>
-      <summary>手机能用吗？</summary>
-      <p>能，用浏览器打开 <a href="https://gaoshu-mobile.onrender.com" style="color:#1c4f8f">gaoshu-mobile.onrender.com</a>，安卓可以「安装应用」，iPhone 可以「添加到主屏幕」，装完跟 App 一样。手机端题库存在手机上，断网也能做题。</p>
-    </details>
-
-    <details>
-      <summary>Mac 版什么时候能用？</summary>
-      <p>正在构建。Mac 版和 Windows 功能一致，也支持在线更新。因为苹果的签名机制，第一次打开必须手动放行一次（见上方说明），之后就不用了。</p>
-    </details>
-
-  </section>
-
-</div>
-
-<footer>
-  <div class="wrap">
-    题目版权归原作者与出版方所有 · 本软件仅用于个人学习与教学
-    <br><br>
-    <a href="https://gaoshu-mobile.onrender.com">手机版</a> ·
-    <a href="https://github.com/mysk2009/gaoshu-download">GitHub</a> ·
-    更新于 2026-11-29
-  </div>
-</footer>
-
+  </footer>
 </body>
 </html>

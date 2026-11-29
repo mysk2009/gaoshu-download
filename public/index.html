@@ -120,10 +120,14 @@
       color: var(--white);
       background: var(--navy);
       border-radius: 9px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 25px;
-      line-height: 1;
       box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16);
+    }
+
+    .brand-integral {
+      display: block;
+      width: 24px;
+      height: 24px;
+      overflow: visible;
     }
 
     .brand-copy {
@@ -362,6 +366,308 @@
       border: 1px solid rgba(215, 226, 223, .65);
       border-radius: 13px;
       box-shadow: 0 30px 74px rgba(0, 0, 0, .34);
+    }
+
+    .rail-logo .brand-integral {
+      width: 17px;
+      height: 17px;
+    }
+
+    .product-app {
+      min-height: 398px;
+      background: #f7f8f5;
+    }
+
+    .product-nav {
+      display: grid;
+      height: 44px;
+      padding: 0 14px;
+      align-items: center;
+      border-bottom: 1px solid #dfe5e2;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 14px;
+      background: #fff;
+    }
+
+    .product-brand {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .product-brand-mark {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      place-items: center;
+      color: #fff;
+      border-radius: 6px;
+      background: #2b5b84;
+    }
+
+    .product-brand-mark .brand-integral {
+      width: 14px;
+      height: 14px;
+    }
+
+    .product-brand strong {
+      overflow: hidden;
+      color: #24323a;
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .product-navlinks {
+      display: flex;
+      gap: 10px;
+      color: #65747b;
+      font-size: 8px;
+    }
+
+    .product-navlinks .active {
+      color: #2b5b84;
+      font-weight: 700;
+    }
+
+    .product-user {
+      padding: 3px 6px;
+      color: #42525a;
+      border: 1px solid #dfe5e2;
+      border-radius: 4px;
+      font-size: 7.5px;
+    }
+
+    .product-body {
+      display: grid;
+      min-height: 354px;
+      grid-template-columns: 142px minmax(0, 1fr);
+    }
+
+    .product-side {
+      padding: 17px 12px 14px;
+      color: #f5f8f9;
+      background: #172a33;
+    }
+
+    .product-side-label {
+      color: #7fc1b8;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .product-side > strong {
+      display: block;
+      margin-top: 5px;
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .product-side > p {
+      margin-top: 5px;
+      color: #9eb0b5;
+      font-size: 7px;
+      line-height: 1.55;
+    }
+
+    .product-side-section {
+      display: grid;
+      gap: 3px;
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, .10);
+    }
+
+    .product-side-section > span {
+      margin-bottom: 3px;
+      color: #83979c;
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .product-side-section > b {
+      display: flex;
+      padding: 5px 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: #c6d1d4;
+      border-radius: 4px;
+      font-size: 7.5px;
+      font-weight: 500;
+    }
+
+    .product-side-section > b.selected {
+      color: #fff;
+      background: rgba(90, 175, 165, .20);
+    }
+
+    .product-side-section > b i {
+      color: #82969b;
+      font-style: normal;
+      font-size: 7px;
+    }
+
+    .product-levels {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    .product-levels i {
+      padding: 4px 0;
+      color: #8fa1a5;
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 3px;
+      font-size: 6px;
+      font-style: normal;
+      text-align: center;
+    }
+
+    .product-levels i.on {
+      color: #d9efeb;
+      border-color: rgba(126, 193, 184, .55);
+      background: rgba(126, 193, 184, .16);
+    }
+
+    .product-main {
+      display: flex;
+      min-width: 0;
+      padding: 13px 14px 12px;
+      flex-direction: column;
+      background: #f7f8f5;
+    }
+
+    .product-toolbar {
+      display: grid;
+      align-items: center;
+      grid-template-columns: auto minmax(90px, 1fr) auto;
+      gap: 8px;
+    }
+
+    .product-toolbar > div:first-child {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .product-toolbar b {
+      color: #2b5b84;
+      font-size: 12px;
+    }
+
+    .product-search {
+      padding: 6px 8px;
+      color: #8a969b;
+      border: 1px solid #dce3df;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 7px;
+    }
+
+    .product-sort {
+      color: #6b797f;
+      font-size: 7px;
+    }
+
+    .product-question {
+      margin-top: 8px;
+      padding: 11px 11px 9px;
+      border: 1px solid #dfe5e2;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .product-question.selected-question {
+      border-color: #80aecb;
+      box-shadow: 0 5px 14px rgba(43, 91, 132, .08);
+    }
+
+    .product-qhead {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #7b888d;
+      font-size: 6.5px;
+    }
+
+    .product-state {
+      color: #605f59;
+    }
+
+    .product-difficulty {
+      color: #2b5b84;
+      font-weight: 700;
+    }
+
+    .product-qid {
+      margin-left: auto;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    .product-check {
+      display: grid;
+      width: 13px;
+      height: 13px;
+      place-items: center;
+      color: #fff;
+      border-radius: 3px;
+      background: #2b5b84;
+      font-size: 8px;
+    }
+
+    .product-stem {
+      margin-top: 8px;
+      color: #2b3338;
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 9.5px;
+      line-height: 1.7;
+    }
+
+    .product-stem b {
+      color: #1d4e72;
+      font-family: Georgia, serif;
+      font-size: 11px;
+    }
+
+    .product-tags {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .product-tags span {
+      padding: 2px 5px;
+      color: #6b797e;
+      border: 1px solid #e2e7e4;
+      border-radius: 3px;
+      background: #f8f9f7;
+      font-size: 6px;
+    }
+
+    .product-footer {
+      display: flex;
+      margin-top: auto;
+      padding-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+      color: #7a878b;
+      font-size: 7px;
+    }
+
+    .product-footer b {
+      padding: 5px 8px;
+      color: #fff;
+      border-radius: 4px;
+      background: #2b5b84;
+      font-size: 7.5px;
     }
 
     .app-bar {
@@ -739,7 +1045,9 @@
     }
 
     .download-button {
+      position: relative;
       display: flex;
+      width: 100%;
       min-height: 52px;
       align-items: center;
       justify-content: space-between;
@@ -775,6 +1083,30 @@
       color: #cbe4df;
       font-size: 10.5px;
       font-weight: 500;
+    }
+
+    .download-button.secondary {
+      color: var(--teal);
+      background: #fff;
+      border: 1px solid #bfd5d1;
+    }
+
+    .download-button.secondary:hover {
+      color: var(--teal-dark);
+      background: #f1f8f6;
+      border-color: #8fbbb4;
+      box-shadow: 0 8px 20px rgba(37, 105, 102, .10);
+    }
+
+    .download-button.secondary small {
+      color: #6b7f7c;
+    }
+
+    .mac-download-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+      margin-bottom: 21px;
     }
 
     .alt-download {
@@ -1603,6 +1935,109 @@
         border-radius: 10px;
       }
 
+      .product-app {
+        min-height: 318px;
+      }
+
+      .product-nav {
+        height: 38px;
+        padding: 0 10px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .product-brand strong {
+        font-size: 8px;
+      }
+
+      .product-brand-mark {
+        width: 21px;
+        height: 21px;
+        flex-basis: 21px;
+      }
+
+      .product-navlinks {
+        display: none;
+      }
+
+      .product-user {
+        font-size: 6.5px;
+      }
+
+      .product-body {
+        min-height: 280px;
+        grid-template-columns: 92px minmax(0, 1fr);
+      }
+
+      .product-side {
+        padding: 13px 8px 10px;
+      }
+
+      .product-side > strong {
+        font-size: 11px;
+      }
+
+      .product-side > p {
+        display: none;
+      }
+
+      .product-side-section {
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+
+      .product-side-section > b {
+        overflow: hidden;
+        padding: 4px;
+        font-size: 6.5px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .product-levels i {
+        padding: 3px 0;
+        font-size: 5px;
+      }
+
+      .product-main {
+        padding: 9px 9px 8px;
+      }
+
+      .product-toolbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 5px;
+      }
+
+      .product-search {
+        display: none;
+      }
+
+      .product-question {
+        margin-top: 6px;
+        padding: 8px;
+      }
+
+      .product-stem {
+        font-size: 8px;
+        line-height: 1.55;
+      }
+
+      .product-stem b {
+        font-size: 9px;
+      }
+
+      .product-tags span:nth-child(3) {
+        display: none;
+      }
+
+      .product-footer {
+        font-size: 6px;
+      }
+
+      .product-footer b {
+        font-size: 6.5px;
+      }
+
       .app-body {
         grid-template-columns: 45px minmax(0, 1fr);
         min-height: 300px;
@@ -1790,7 +2225,11 @@
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="#" aria-label="大学数学学科题目推荐系统首页">
-        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-integral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M15.7 4.1c-3.1-.9-5.1.8-5.1 3.8v8.2c0 3-2 4.7-5.1 3.8"></path>
+          </svg>
+        </span>
         <span class="brand-copy">
           <strong>大学数学学科题目推荐系统</strong>
           <span>GAOSHU DESKTOP</span>
@@ -1842,53 +2281,68 @@
               <i class="app-dot"></i>
               <i class="app-dot"></i>
               <i class="app-dot"></i>
-              <span class="app-title">Gaoshu Desktop / 今日练习</span>
+              <span class="app-title">Gaoshu Desktop / 题库</span>
             </div>
-            <div class="app-body">
-              <div class="app-rail" aria-hidden="true">
-                <div class="rail-logo">∫</div>
-                <i class="rail-item active"></i>
-                <i class="rail-item"></i>
-                <i class="rail-item"></i>
-                <i class="rail-item"></i>
-              </div>
-              <div class="app-main">
-                <div class="app-heading">
-                  <div>
-                    <small>TODAY / 11.29</small>
-                    <strong>今日推荐练习</strong>
-                  </div>
-                  <span class="app-level">L3 · 进阶</span>
+            <div class="product-app" aria-hidden="true">
+              <header class="product-nav">
+                <div class="product-brand">
+                  <span class="product-brand-mark">
+                    <svg class="brand-integral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                      <path d="M15.7 4.1c-3.1-.9-5.1.8-5.1 3.8v8.2c0 3-2 4.7-5.1 3.8"></path>
+                    </svg>
+                  </span>
+                  <strong>大学数学学科题目推荐系统</strong>
                 </div>
-                <div class="recommend-card">
-                  <div class="recommend-top">
-                    <span>第 08 题 · 定积分应用</span>
-                    <b>推荐度 92%</b>
+                <div class="product-navlinks"><span class="active">首页</span><span>题库</span><span>练习单</span></div>
+                <span class="product-user">学生小林</span>
+              </header>
+              <div class="product-body">
+                <aside class="product-side">
+                  <div class="product-side-label">题库</div>
+                  <strong>筛出要练的题</strong>
+                  <p>按章节、难度和题型筛选，勾选加入练习单。</p>
+                  <div class="product-side-section">
+                    <span>章节</span>
+                    <b class="selected">第一章 函数与极限 <i>48</i></b>
+                    <b>第二章 导数与微分 <i>39</i></b>
+                    <b>第三章 微分中值定理 <i>56</i></b>
+                    <b>第四章 不定积分 <i>62</i></b>
                   </div>
-                  <div class="question-lines" aria-hidden="true">
-                    <i></i>
-                    <i></i>
+                  <div class="product-side-section">
+                    <span>难度</span>
+                    <div class="product-levels"><i>L0</i><i class="on">L1</i><i class="on">L2</i><i>L3</i><i>L4</i><i>L5</i></div>
                   </div>
-                  <div class="mini-options" aria-hidden="true">
-                    <span>A. 旋转体体积</span>
-                    <span>B. 曲线弧长</span>
-                    <span>C. 平面图形面积</span>
-                    <span>D. 平均值</span>
+                </aside>
+                <main class="product-main">
+                  <div class="product-toolbar">
+                    <div><span>全部题目</span><b>342</b></div>
+                    <div class="product-search">搜索题干或知识点</div>
+                    <span class="product-sort">最新录入⌄</span>
                   </div>
-                </div>
-                <div class="progress-row">
-                  <div class="progress-card">
-                    <span>本周完成</span>
-                    <strong>24 题</strong>
-                  </div>
-                  <div class="progress-card">
-                    <span>掌握度</span>
-                    <strong>78%</strong>
-                    <div class="bars" aria-hidden="true">
-                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <article class="product-question selected-question">
+                    <div class="product-qhead">
+                      <span class="product-state">没做过</span>
+                      <span class="product-difficulty">L2 · 基础</span>
+                      <span class="product-qid">#GS1-07</span>
+                      <span class="product-check">✓</span>
                     </div>
+                    <div class="product-stem">计算定积分 <b>∫₀¹ x² dx</b> 的值，并说明所用公式。</div>
+                    <div class="product-tags"><span>定积分</span><span>计算题</span><span>同济八版</span></div>
+                  </article>
+                  <article class="product-question">
+                    <div class="product-qhead">
+                      <span class="product-state">没做过</span>
+                      <span class="product-difficulty">L3 · 进阶</span>
+                      <span class="product-qid">#GS2-18</span>
+                    </div>
+                    <div class="product-stem">讨论函数在区间端点处的连续性与可导性，并给出证明。</div>
+                    <div class="product-tags"><span>导数</span><span>证明题</span><span>考研真题</span></div>
+                  </article>
+                  <div class="product-footer">
+                    <span>已选 1 道</span>
+                    <b>生成练习单 →</b>
                   </div>
-                </div>
+                </main>
               </div>
             </div>
           </div>
@@ -1976,26 +2430,28 @@
                 <span>macOS 12+</span>
               </div>
 
-              <a class="download-button" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-arm64.dmg">
-                <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
-                    <path d="M4 17v3h16v-3"></path>
-                  </svg>
-                  下载 Apple 芯片版（M1 / M2 / M3）
-                </span>
-                <small>GaoshuTiku-2.0-arm64.dmg</small>
-              </a>
-              <a class="download-button secondary" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-x86_64.dmg">
-                <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
-                    <path d="M4 17v3h16v-3"></path>
-                  </svg>
-                  下载 Intel 版
-                </span>
-                <small>GaoshuTiku-2.0-x86_64.dmg</small>
-              </a>
+              <div class="mac-download-actions">
+                <a class="download-button" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-arm64.dmg">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                      <path d="M4 17v3h16v-3"></path>
+                    </svg>
+                    下载 Apple 芯片版（M1 / M2 / M3）
+                  </span>
+                  <small>GaoshuTiku-2.0-arm64.dmg</small>
+                </a>
+                <a class="download-button secondary" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-x86_64.dmg">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                      <path d="M4 17v3h16v-3"></path>
+                    </svg>
+                    下载 Intel 版
+                  </span>
+                  <small>GaoshuTiku-2.0-x86_64.dmg</small>
+                </a>
+              </div>
               <div class="alt-download">
                 <span>不确定自己的机型？苹果菜单 →「关于本机」→ 看芯片写的是 Apple M 系列还是 Intel</span>
               </div>
@@ -2202,7 +2658,11 @@
   <footer class="site-footer">
     <div class="shell footer-main">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-integral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M15.7 4.1c-3.1-.9-5.1.8-5.1 3.8v8.2c0 3-2 4.7-5.1 3.8"></path>
+          </svg>
+        </span>
         <div>
           <strong>大学数学学科题目推荐系统</strong>
           <span>Gaoshu Desktop · v2.0</span>

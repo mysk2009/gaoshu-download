@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d24">
-  <meta name="description" content="大学数学学科题目推荐系统 Windows 版下载、安装说明与 macOS 版本进度。">
+  <meta name="description" content="大学数学学科题目推荐系统下载：Windows、macOS、Android APK 与手机网页版。">
   <title>下载 · 大学数学学科题目推荐系统</title>
   <style>
     :root {
@@ -924,7 +924,7 @@
 
     .download-grid {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
       gap: 20px;
     }
@@ -934,7 +934,7 @@
       display: flex;
       min-width: 0;
       flex-direction: column;
-      padding: 30px;
+      padding: 28px;
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -946,7 +946,37 @@
 
     .platform-card.mac {
       background: #f7f8f5;
-      border-style: dashed;
+    }
+
+    .platform-card.mobile {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 92% 6%, rgba(75, 148, 172, .18), transparent 30%),
+        linear-gradient(155deg, #f3f8fc 0%, #edf7f4 100%);
+      border-color: #bfd7df;
+      box-shadow: 0 12px 34px rgba(39, 91, 108, .10);
+    }
+
+    .platform-card.mobile::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      content: "";
+      background: linear-gradient(90deg, #2d6f8f, #3c9a87);
+    }
+
+    .platform-card.mobile .platform-icon {
+      color: #235f7f;
+      background: #e2f0f6;
+      border-color: #c4dfe9;
+    }
+
+    .platform-card.mobile .status {
+      color: #235f7f;
+      background: #e5f2f7;
+      border-color: #c6e0e9;
     }
 
     .platform-top {
@@ -1044,18 +1074,22 @@
       font-weight: 600;
     }
 
+    .platform-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: auto;
+    }
+
     .download-button {
       position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
       width: 100%;
-      min-height: 52px;
+      min-height: 62px;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 12px 17px;
+      gap: 12px;
+      padding: 12px 14px;
       color: var(--white);
-      font-size: 14px;
-      font-weight: 700;
       text-decoration: none;
       background: var(--teal);
       border-radius: 8px;
@@ -1068,21 +1102,42 @@
       transform: translateY(-1px);
     }
 
-    .download-button span {
-      display: inline-flex;
+    .download-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
       align-items: center;
-      gap: 9px;
+      justify-items: center;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 7px;
     }
 
-    .download-button svg {
+    .download-icon svg {
       width: 18px;
       height: 18px;
     }
 
+    .download-copy {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .download-copy strong {
+      font-size: 13.5px;
+      line-height: 1.3;
+    }
+
     .download-button small {
+      max-width: 100%;
       color: #cbe4df;
       font-size: 10.5px;
       font-weight: 500;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .download-button.secondary {
@@ -1098,15 +1153,134 @@
       box-shadow: 0 8px 20px rgba(37, 105, 102, .10);
     }
 
+    .download-button.secondary .download-icon {
+      background: var(--teal-pale);
+      border-color: #d4e7e3;
+    }
+
     .download-button.secondary small {
       color: #6b7f7c;
     }
 
-    .mac-download-actions {
-      display: grid;
-      gap: 10px;
+    .download-button.mobile-primary {
+      background: #2d6f8f;
+    }
+
+    .download-button.mobile-primary:hover {
+      background: #245b76;
+      box-shadow: 0 10px 24px rgba(45, 111, 143, .22);
+    }
+
+    .download-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .download-note a {
+      color: var(--teal);
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .download-note a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .phone-option {
+      margin-top: 16px;
+      padding: 15px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(128, 166, 178, .34);
+      border-radius: 9px;
+    }
+
+    .phone-option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .phone-option-head strong {
+      color: #244e63;
+      font-size: 13px;
+    }
+
+    .phone-option-head a {
+      color: #276c67;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .phone-option-head a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .phone-option p {
+      color: var(--body);
+      font-size: 11.5px;
+      line-height: 1.7;
+    }
+
+    .phone-option .iphone-steps {
+      color: #244e63;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .web-panel {
       margin-top: auto;
-      margin-bottom: 21px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(128, 166, 178, .30);
+    }
+
+    .web-panel-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #235f7f;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+    }
+
+    .web-panel strong {
+      display: block;
+      color: #244e63;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .web-panel p {
+      margin: 5px 0 10px;
+      color: var(--body);
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+
+    .web-panel a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 11px;
+      color: #fff;
+      background: #2d6f8f;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .web-panel a:hover {
+      background: #245b76;
     }
 
     .alt-download {
@@ -1760,7 +1934,11 @@
       }
 
       .download-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .platform-card.mobile {
+        grid-column: 1 / -1;
       }
 
       .platform-card {
@@ -1832,6 +2010,14 @@
 
       .section-head p {
         margin-top: 13px;
+      }
+
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .platform-card.mobile {
+        grid-column: auto;
       }
 
       .trust-grid {
@@ -2138,8 +2324,12 @@
         min-height: 54px;
       }
 
+      .download-copy strong {
+        font-size: 13px;
+      }
+
       .download-button small {
-        display: none;
+        font-size: 10px;
       }
 
       .alt-download {
@@ -2239,7 +2429,7 @@
         <a href="#download">下载</a>
         <a href="#install">安装说明</a>
         <a href="#updates">更新机制</a>
-        <a class="nav-action" href="#download">v2.0 · Windows 可用</a>
+        <a class="nav-action" href="#download">v2.0 · 三端下载</a>
       </nav>
     </div>
   </header>
@@ -2358,7 +2548,7 @@
               <div class="section-kicker">Download</div>
               <h2 id="download-title">选择你的平台</h2>
             </div>
-            <p>Windows 与 macOS 均已发布。macOS 分 Apple 芯片与 Intel 两个安装包，请按自己的机型选择。</p>
+            <p>桌面端按 Windows 与 macOS 选择；手机端提供 Android 安装包和免安装网页版，iPhone 可直接添加到主屏幕。</p>
           </div>
 
           <div class="download-grid" id="platforms">
@@ -2388,37 +2578,32 @@
                 <span>64 位</span>
               </div>
 
-              <a class="download-button" href="GaoshuTiku-Setup.exe" download>
-                <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
-                    <path d="M4 17v3h16v-3"></path>
-                  </svg>
-                  下载 Windows 安装包
-                </span>
-                <small>GaoshuTiku-Setup.exe</small>
-              </a>
-              <div class="alt-download">
-                <span>主线路速度不理想时，可使用备用通道下载同一个安装包</span>
-                <a href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0/GaoshuTiku-Setup.exe">GitHub 备用通道 ↗</a>
+              <div class="platform-actions">
+                <a class="download-button" href="GaoshuTiku-Setup.exe" download>
+                  <span class="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                      <path d="M4 17v3h16v-3"></path>
+                    </svg>
+                  </span>
+                  <span class="download-copy">
+                    <strong>下载 Windows 安装包</strong>
+                    <small>GaoshuTiku-Setup.exe · 153.4 MB</small>
+                  </span>
+                </a>
+                <a class="download-button secondary" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0/GaoshuTiku-Setup.exe">
+                  <span class="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M7 8.5h10M7 12h10M7 15.5h6"></path>
+                      <path d="M4.5 4.5h15v15h-15z"></path>
+                    </svg>
+                  </span>
+                  <span class="download-copy">
+                    <strong>GitHub 备用通道</strong>
+                    <small>GaoshuTiku-Setup.exe · 固定 v2.0</small>
+                  </span>
+                </a>
               </div>
-
-              <a class="download-button" href="GaoshuTiku-2.0.apk" download>
-                <span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
-                    <path d="M4 17v3h16v-3"></path>
-                  </svg>
-                  下载安卓 APK（装成 App）
-                </span>
-                <small>GaoshuTiku-2.0.apk</small>
-              </a>
-              <div class="alt-download">
-                <span>装完桌面有独立图标，不用再开浏览器。首次安装要允许一次「安装未知应用」</span>
-              </div>
-              <style>
-                .download-button + .download-button{margin-top:10px}
-              </style>
             </article>
 
             <article class="platform-card mac" aria-labelledby="mac-title">
@@ -2442,35 +2627,100 @@
               </p>
               <div class="specs" aria-label="macOS 版本信息">
                 <span>版本 v2.0</span>
-                <span>Apple 芯片 173 MB</span>
-                <span>Intel 183 MB</span>
+                <span>Apple 芯片 172.2 MB</span>
+                <span>Intel 196.2 MB</span>
                 <span>macOS 12+</span>
               </div>
 
-              <div class="mac-download-actions">
+              <div class="platform-actions">
                 <a class="download-button" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-arm64.dmg">
-                  <span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <span class="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                       <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
                       <path d="M4 17v3h16v-3"></path>
                     </svg>
-                    下载 Apple 芯片版（M1 / M2 / M3）
                   </span>
-                  <small>GaoshuTiku-2.0-arm64.dmg</small>
+                  <span class="download-copy">
+                    <strong>下载 Apple 芯片版</strong>
+                    <small>GaoshuTiku-2.0-arm64.dmg · 172.2 MB</small>
+                  </span>
                 </a>
                 <a class="download-button secondary" href="https://github.com/mysk2009/gaoshu-download/releases/download/v2.0-mac/GaoshuTiku-2.0-x86_64.dmg">
-                  <span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <span class="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                       <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
                       <path d="M4 17v3h16v-3"></path>
                     </svg>
-                    下载 Intel 版
                   </span>
-                  <small>GaoshuTiku-2.0-x86_64.dmg</small>
+                  <span class="download-copy">
+                    <strong>下载 Intel 版</strong>
+                    <small>GaoshuTiku-2.0-x86_64.dmg · 196.2 MB</small>
+                  </span>
                 </a>
               </div>
-              <div class="alt-download">
-                <span>不确定自己的机型？苹果菜单 →「关于本机」→ 看芯片写的是 Apple M 系列还是 Intel</span>
+              <div class="download-note">
+                不确定机型？点苹果菜单 →「关于本机」，看芯片写的是 Apple M 系列还是 Intel。
+              </div>
+            </article>
+
+            <article class="platform-card mobile" aria-labelledby="mobile-title">
+              <div class="platform-top">
+                <div class="platform-name">
+                  <span class="platform-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="6.5" y="2.5" width="11" height="19" rx="2.2"></rect>
+                      <path d="M10 5h4M11 18.5h2"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 id="mobile-title">手机版</h3>
+                    <p>MOBILE · ANDROID + IPHONE</p>
+                  </div>
+                </div>
+                <span class="status">手机可用</span>
+              </div>
+
+              <p class="platform-desc">
+                安卓安装 APK 后获得独立图标；iPhone 可添加到主屏幕。不想安装时，也能直接用浏览器做题。
+              </p>
+              <div class="specs" aria-label="手机版信息">
+                <span>安卓 APK 44 KB</span>
+                <span>iPhone / iPad</span>
+                <span>网页版免安装</span>
+              </div>
+
+              <div class="platform-actions">
+                <a class="download-button mobile-primary" href="GaoshuTiku-2.0.apk" download>
+                  <span class="download-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="6.5" y="2.5" width="11" height="19" rx="2.2"></rect>
+                      <path d="M12 7v7m0 0 2.5-2.5M12 14l-2.5-2.5M10 5h4M10.5 18.5h3"></path>
+                    </svg>
+                  </span>
+                  <span class="download-copy">
+                    <strong>下载 APK 装成 App</strong>
+                    <small>GaoshuTiku-2.0.apk · 44 KB</small>
+                  </span>
+                </a>
+              </div>
+              <div class="download-note">
+                装完桌面有独立图标，首次安装要允许一次「安装未知应用」。
+              </div>
+
+              <div class="phone-option">
+                <div class="phone-option-head">
+                  <strong>iPhone / iPad</strong>
+                  <a href="https://gaoshu-mobile.onrender.com">直接用网页版 ↗</a>
+                </div>
+                <p class="iphone-steps">Safari 打开 → 分享 → 添加到主屏幕</p>
+                <p>没有 App Store 安装包；添加后可从主屏幕像 App 一样打开。</p>
+              </div>
+
+              <div class="web-panel">
+                <span class="web-panel-label">手机网页版</span>
+                <strong>不装也能用，浏览器直接做题</strong>
+                <p>无需下载安装，Windows、Mac、Android 与 iPhone 均可使用。</p>
+                <a href="https://gaoshu-mobile.onrender.com">打开网页版 ↗</a>
               </div>
             </article>
           </div>

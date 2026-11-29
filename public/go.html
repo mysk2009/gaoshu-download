@@ -1,81 +1,1379 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>高数题库 · 手机版</title>
-<meta name="theme-color" content="#101d24">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #f4f5f1; color: #17242a; min-height: 100vh;
-    display: flex; align-items: center; justify-content: center; padding: 24px 18px;
-  }
-  .wrap { width: 100%; max-width: 420px; }
-  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
-  .mark {
-    width: 40px; height: 40px; border-radius: 10px; background: #101d24;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 22px; font-family: Georgia, serif;
-  }
-  .brand b { font-size: 16px; letter-spacing: .2px; }
-  .card {
-    background: #fff; border: 1px solid #dfe5e3; border-radius: 16px;
-    padding: 26px 22px; box-shadow: 0 18px 50px rgba(18,35,42,.08);
-  }
-  h1 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
-  .sub { font-size: 13.5px; color: #526168; line-height: 1.7; margin-bottom: 22px; }
-  .btn {
-    display: flex; align-items: center; gap: 13px; text-decoration: none;
-    padding: 16px 18px; border-radius: 12px; margin-bottom: 11px;
-    background: #267b78; color: #fff; border: 1px solid #267b78;
-  }
-  .btn:last-of-type { margin-bottom: 0; }
-  .btn.ghost { background: #fff; color: #17242a; border-color: #cbd4d1; }
-  .btn .ico { width: 24px; height: 24px; flex: none; }
-  .btn .txt { flex: 1; }
-  .btn .txt b { display: block; font-size: 15px; margin-bottom: 3px; }
-  .btn .txt small { font-size: 12px; opacity: .82; }
-  .tip {
-    margin-top: 20px; padding-top: 18px; border-top: 1px solid #eef1ef;
-    font-size: 12.5px; color: #718087; line-height: 1.8;
-  }
-  .tip b { color: #526168; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <meta name="description" content="高数题库手机版，可直接在浏览器打开，也可下载安卓安装包。">
+  <title>高数题库 · 手机版</title>
+  <style>
+    :root {
+      --ink: #13241e;
+      --ink-soft: #40534b;
+      --paper: #f3efe4;
+      --paper-light: #fbf9f3;
+      --line: rgba(19, 36, 30, 0.12);
+      --forest: #10251e;
+      --forest-light: #17382d;
+      --mint: #b9dbc9;
+      --lime: #d8ef9a;
+      --amber: #f5b95f;
+      --white: #fffdf7;
+      --shadow: 0 24px 64px rgba(24, 50, 39, 0.13);
+      --radius-lg: 32px;
+      --radius-md: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light;
+      background: var(--paper);
+    }
+
+    body {
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 6% 3%, rgba(199, 226, 207, 0.72), transparent 28rem),
+        radial-gradient(circle at 94% 20%, rgba(245, 185, 95, 0.16), transparent 24rem),
+        linear-gradient(115deg, rgba(19, 36, 30, 0.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, auto, 15px 15px, auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0 42px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 2px 2px 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(16, 37, 30, 0.14);
+      border-radius: 13px;
+      color: var(--white);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.16), transparent 44%),
+        var(--forest);
+      box-shadow: 0 8px 20px rgba(16, 37, 30, 0.2);
+      font: 31px/1 Georgia, "Times New Roman", serif;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 760;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-note {
+      margin-top: 2px;
+      color: var(--ink-soft);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+
+    .top-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(19, 36, 30, 0.11);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: rgba(255, 253, 247, 0.6);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .top-chip::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4f9c73;
+      box-shadow: 0 0 0 4px rgba(79, 156, 115, 0.12);
+      content: "";
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 650px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 77% 22%, rgba(184, 219, 201, 0.17), transparent 23rem),
+        radial-gradient(circle at 8% 94%, rgba(245, 185, 95, 0.12), transparent 27rem),
+        linear-gradient(135deg, #10251e 0%, #112a22 50%, #16392d 100%);
+      box-shadow: 0 30px 80px rgba(16, 37, 30, 0.22);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 42px 42px;
+      -webkit-mask-image: linear-gradient(105deg, #000 0%, rgba(0, 0, 0, 0.55) 54%, transparent 86%);
+      mask-image: linear-gradient(105deg, #000 0%, rgba(0, 0, 0, 0.55) 54%, transparent 86%);
+      content: "";
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -145px;
+      right: -54px;
+      z-index: -1;
+      color: rgba(255, 255, 255, 0.035);
+      content: "∫";
+      font: 660px/1 Georgia, "Times New Roman", serif;
+      transform: rotate(9deg);
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      align-self: center;
+      padding: 72px 24px 62px 68px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      color: #d7e9dc;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.13em;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: var(--amber);
+      content: "";
+    }
+
+    h1 {
+      max-width: 620px;
+      font-family: "Songti SC", STSong, SimSun, Georgia, serif;
+      font-size: clamp(44px, 5vw, 66px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--lime);
+    }
+
+    .lead {
+      max-width: 530px;
+      margin-top: 22px;
+      color: rgba(255, 253, 247, 0.72);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: grid;
+      max-width: 540px;
+      margin-top: 34px;
+      gap: 11px;
+    }
+
+    .action {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 26px;
+      align-items: center;
+      min-height: 72px;
+      gap: 14px;
+      padding: 13px 17px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .action-primary {
+      color: var(--ink);
+      background: var(--lime);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .action-secondary {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.17);
+      background: rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .action:hover {
+      transform: translateY(-2px);
+    }
+
+    .action-primary:hover {
+      background: #e3f5af;
+    }
+
+    .action-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .action:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .action-icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 13px;
+    }
+
+    .action-primary .action-icon {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .action-secondary .action-icon {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--mint);
+    }
+
+    .action-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .action-text {
+      min-width: 0;
+    }
+
+    .action-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 760;
+      letter-spacing: 0.01em;
+    }
+
+    .action-meta {
+      display: block;
+      margin-top: 3px;
+      opacity: 0.64;
+      font-size: 11.5px;
+    }
+
+    .action-arrow {
+      justify-self: end;
+      font-size: 22px;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    .action:hover .action-arrow {
+      transform: translateX(3px);
+    }
+
+    .action-footnote {
+      margin-top: 14px;
+      color: rgba(255, 253, 247, 0.46);
+      font-size: 11.5px;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 610px;
+      align-self: stretch;
+    }
+
+    .orbit {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      width: 490px;
+      height: 490px;
+      border: 1px solid rgba(216, 239, 154, 0.17);
+      border-radius: 50%;
+      transform: translate(-47%, -50%) rotate(-18deg);
+    }
+
+    .orbit::before,
+    .orbit::after {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: inherit;
+      content: "";
+    }
+
+    .orbit::before {
+      inset: 44px;
+    }
+
+    .orbit::after {
+      inset: 102px;
+      border-color: rgba(245, 185, 95, 0.22);
+    }
+
+    .device {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 272px;
+      height: 548px;
+      overflow: hidden;
+      border: 7px solid #081712;
+      border-radius: 37px;
+      background: #f9f6ed;
+      box-shadow:
+        0 36px 72px rgba(0, 0, 0, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.15);
+      transform: translate(-44%, -47%) rotate(3.2deg);
+    }
+
+    .device::after {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 74px;
+      height: 19px;
+      border-radius: 999px;
+      background: #081712;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .screen {
+      height: 100%;
+      padding: 38px 15px 16px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 100% 0, rgba(216, 239, 154, 0.28), transparent 9rem),
+        #f9f6ed;
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .mini-mark {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--lime);
+      background: var(--forest);
+      font: 19px/1 Georgia, serif;
+    }
+
+    .streak {
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #e7efcf;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .screen-kicker {
+      color: #7b887f;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .screen-title {
+      margin-top: 5px;
+      font-family: "Songti SC", STSong, SimSun, serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .question-card {
+      margin-top: 13px;
+      padding: 15px 13px;
+      border: 1px solid rgba(19, 36, 30, 0.09);
+      border-radius: 16px;
+      background: #fffdf8;
+      box-shadow: 0 12px 24px rgba(19, 36, 30, 0.07);
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #7b887f;
+      font-size: 8.5px;
+    }
+
+    .question-meta b {
+      color: #46725b;
+      font-weight: 750;
+    }
+
+    .formula {
+      padding: 21px 4px 19px;
+      font: italic 23px/1.4 Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+      padding: 7px 8px;
+      border: 1px solid #e9e5db;
+      border-radius: 9px;
+      font: 10px/1.4 Georgia, "Times New Roman", serif;
+    }
+
+    .option span {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      flex: none;
+      place-items: center;
+      border-radius: 6px;
+      background: #f0ede5;
+      font: 8px/1 -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .option.active {
+      border-color: #a9c573;
+      background: #f3f8df;
+    }
+
+    .option.active span {
+      color: var(--lime);
+      background: var(--forest);
+    }
+
+    .progress-card {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 13px;
+      color: var(--white);
+      background: var(--forest);
+    }
+
+    .progress-copy {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 8.5px;
+    }
+
+    .progress-copy b {
+      color: var(--lime);
+      font: 700 18px/1 Georgia, serif;
+    }
+
+    .progress-track {
+      height: 4px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .progress-track::before {
+      display: block;
+      width: 68%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--lime);
+      content: "";
+    }
+
+    .float-card {
+      position: absolute;
+      top: 98px;
+      right: 2px;
+      width: 164px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 15px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      transform: rotate(4deg);
+    }
+
+    .float-card small {
+      display: block;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .float-card strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--lime);
+      font: italic 21px/1.35 Georgia, serif;
+    }
+
+    .offline-card {
+      position: absolute;
+      right: 4px;
+      bottom: 69px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 13px;
+      color: var(--white);
+      background: #f2c16d;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+      color: #27382f;
+      transform: rotate(-2deg);
+    }
+
+    .offline-card svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .offline-card b,
+    .offline-card span {
+      display: block;
+    }
+
+    .offline-card b {
+      font-size: 10px;
+    }
+
+    .offline-card span {
+      margin-top: 1px;
+      opacity: 0.67;
+      font-size: 8px;
+    }
+
+    .content {
+      padding: 26px 0 0;
+    }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .capability {
+      position: relative;
+      min-height: 152px;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 247, 0.72);
+      box-shadow: 0 12px 30px rgba(19, 36, 30, 0.045);
+    }
+
+    .capability::after {
+      position: absolute;
+      right: -21px;
+      bottom: -43px;
+      width: 100px;
+      height: 100px;
+      border: 1px solid rgba(19, 36, 30, 0.06);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .cap-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      color: var(--forest);
+      background: #e1ead8;
+    }
+
+    .capability:nth-child(2) .cap-icon {
+      background: #f4e5c7;
+    }
+
+    .capability:nth-child(3) .cap-icon {
+      background: #dce9e3;
+    }
+
+    .cap-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .capability h2 {
+      font-size: 15px;
+      font-weight: 760;
+    }
+
+    .capability p {
+      margin-top: 5px;
+      color: #66756e;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .install {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      margin-top: 22px;
+      padding: 38px;
+      border-radius: var(--radius-lg);
+      background: #e6e0d1;
+    }
+
+    .install-intro {
+      align-self: center;
+    }
+
+    .section-kicker {
+      color: #65806e;
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: 0.15em;
+    }
+
+    .install h2 {
+      max-width: 330px;
+      margin-top: 10px;
+      font-family: "Songti SC", STSong, SimSun, Georgia, serif;
+      font-size: clamp(30px, 3.2vw, 42px);
+      line-height: 1.16;
+    }
+
+    .install-intro p {
+      max-width: 340px;
+      margin-top: 14px;
+      color: #5a6962;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guide {
+      padding: 20px;
+      border: 1px solid rgba(19, 36, 30, 0.08);
+      border-radius: 18px;
+      background: var(--paper-light);
+      box-shadow: 0 12px 28px rgba(19, 36, 30, 0.06);
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .os-icon {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: none;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--white);
+      background: var(--forest);
+    }
+
+    .os-icon.android {
+      color: #23382e;
+      background: var(--lime);
+    }
+
+    .os-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .guide-head b {
+      font-size: 13px;
+    }
+
+    .steps {
+      margin-top: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      align-items: start;
+      gap: 9px;
+      color: #57665f;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .step + .step {
+      margin-top: 10px;
+    }
+
+    .step-num {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      border: 1px solid rgba(19, 36, 30, 0.11);
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .step strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .android-tip {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(172, 113, 24, 0.15);
+      border-radius: 13px;
+      color: #74603e;
+      background: #f4ead7;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .android-tip svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      margin-top: 1px;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 4px 0;
+      color: #78867f;
+      font-size: 10.5px;
+    }
+
+    .footer-sign {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-sign i {
+      font: italic 21px/1 Georgia, serif;
+      color: var(--ink);
+    }
+
+    .reply-enter {
+      animation: reply-enter 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    }
+
+    .delay-1 {
+      animation-delay: 90ms;
+    }
+
+    .delay-2 {
+      animation-delay: 170ms;
+    }
+
+    .delay-3 {
+      animation-delay: 250ms;
+    }
+
+    .delay-4 {
+      animation-delay: 330ms;
+    }
+
+    @keyframes reply-enter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.08fr) minmax(430px, 0.92fr);
+      }
+    }
+
+    @media (max-width: 899px) {
+      .page {
+        width: min(720px, calc(100% - 28px));
+        padding-top: 14px;
+      }
+
+      .topbar {
+        padding-bottom: 13px;
+      }
+
+      .top-chip {
+        padding: 7px 10px;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        border-radius: 25px;
+      }
+
+      .hero-copy {
+        padding: 52px 34px 30px;
+      }
+
+      h1 {
+        font-size: clamp(40px, 9.5vw, 58px);
+      }
+
+      .lead {
+        margin-top: 17px;
+        font-size: 14.5px;
+      }
+
+      .actions {
+        margin-top: 27px;
+      }
+
+      .visual {
+        min-height: 570px;
+      }
+
+      .device {
+        left: 50%;
+        transform: translate(-50%, -45%) rotate(2deg);
+      }
+
+      .float-card {
+        left: calc(50% + 54px);
+        right: auto;
+      }
+
+      .offline-card {
+        right: calc(50% - 195px);
+      }
+
+      .install {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: calc(100% - 22px);
+      }
+
+      .brand-mark {
+        width: 37px;
+        height: 37px;
+        border-radius: 11px;
+        font-size: 27px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .brand-note {
+        font-size: 9px;
+      }
+
+      .top-chip {
+        display: none;
+      }
+
+      .hero::after {
+        top: 90px;
+        right: -140px;
+        font-size: 500px;
+      }
+
+      .hero-copy {
+        padding: 42px 20px 23px;
+      }
+
+      .eyebrow {
+        margin-bottom: 17px;
+        font-size: 10px;
+      }
+
+      h1 {
+        font-size: clamp(39px, 12.2vw, 50px);
+        line-height: 1.08;
+      }
+
+      .lead {
+        max-width: 340px;
+        line-height: 1.68;
+      }
+
+      .actions {
+        gap: 9px;
+        margin-top: 24px;
+      }
+
+      .action {
+        min-height: 68px;
+        grid-template-columns: 40px minmax(0, 1fr) 20px;
+        gap: 11px;
+        padding: 12px 14px;
+      }
+
+      .action-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .action-title {
+        font-size: 15px;
+      }
+
+      .visual {
+        min-height: 499px;
+        overflow: hidden;
+      }
+
+      .orbit {
+        width: 410px;
+        height: 410px;
+      }
+
+      .device {
+        top: 45px;
+        width: 240px;
+        height: 482px;
+        transform: translateX(-50%) rotate(1.5deg);
+      }
+
+      .screen {
+        padding: 34px 13px 14px;
+      }
+
+      .screen-top {
+        margin-bottom: 17px;
+      }
+
+      .question-card {
+        margin-top: 10px;
+        padding: 12px 11px;
+      }
+
+      .formula {
+        padding: 17px 2px 15px;
+        font-size: 20px;
+      }
+
+      .float-card {
+        top: 81px;
+        left: auto;
+        right: 2px;
+        width: 133px;
+        padding: 11px 12px;
+      }
+
+      .float-card strong {
+        font-size: 17px;
+      }
+
+      .offline-card {
+        right: -12px;
+        bottom: 37px;
+      }
+
+      .content {
+        padding-top: 11px;
+      }
+
+      .capabilities {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .capability {
+        display: grid;
+        min-height: 84px;
+        grid-template-columns: 38px minmax(0, 1fr);
+        align-items: center;
+        gap: 13px;
+        padding: 15px;
+        border-radius: 17px;
+      }
+
+      .capability::after {
+        display: none;
+      }
+
+      .cap-icon {
+        margin: 0;
+      }
+
+      .capability h2 {
+        font-size: 14px;
+      }
+
+      .capability p {
+        margin-top: 2px;
+        font-size: 11.5px;
+      }
+
+      .install {
+        gap: 22px;
+        margin-top: 10px;
+        padding: 27px 15px 15px;
+        border-radius: 23px;
+      }
+
+      .install-intro {
+        padding: 0 6px;
+      }
+
+      .install h2 {
+        margin-top: 7px;
+        font-size: 32px;
+      }
+
+      .install-intro p {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .guide {
+        padding: 17px;
+      }
+
+      .footer {
+        align-items: flex-start;
+        padding: 20px 4px 2px;
+        line-height: 1.6;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">
-    <div class="mark">∫</div>
-    <b>高数题库</b>
-  </div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="高数题库">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span>
+          <span class="brand-name">高数题库</span>
+          <span class="brand-note">GAOSHU TIKU</span>
+        </span>
+      </div>
+      <div class="top-chip">网页版与安卓版</div>
+    </header>
 
-  <div class="card">
-    <h1>手机版，两种用法</h1>
-    <p class="sub">不装也能用。想装成 App 也可以，装完桌面有独立图标。</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy reply-enter">
+        <div class="eyebrow">手机做题，随时继续</div>
+        <h1 id="hero-title">把高数题，<br><span>装进口袋里。</span></h1>
+        <p class="lead">从随手刷一道题，到整理错题和练习记录，手机打开就能继续。</p>
 
-    <a class="btn" href="https://gaoshu-mobile.onrender.com">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"></path>
-      </svg>
-      <span class="txt"><b>直接打开网页版</b><small>浏览器里就能做题，不用安装</small></span>
-    </a>
+        <div class="actions">
+          <a class="action action-primary reply-enter delay-1"
+             href="https://gaoshu-mobile.onrender.com">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8.8"></circle>
+                <path d="M3.4 12h17.2M12 3.2c2.5 3.2 2.5 14.4 0 17.6M12 3.2c-2.5 3.2-2.5 14.4 0 17.6"></path>
+              </svg>
+            </span>
+            <span class="action-text">
+              <span class="action-title">直接打开网页版</span>
+              <span class="action-meta">无需安装，浏览器即用</span>
+            </span>
+            <span class="action-arrow" aria-hidden="true">→</span>
+          </a>
 
-    <a class="btn ghost" href="GaoshuTiku-2.0.apk" download>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
-        <path d="M10.5 18.5h3"></path>
-      </svg>
-      <span class="txt"><b>下载安卓 APK</b><small>装成 App · 44 KB</small></span>
-    </a>
+          <a class="action action-secondary reply-enter delay-2"
+             href="GaoshuTiku-2.0.apk" download>
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="6.2" y="2.5" width="11.6" height="19" rx="2.8"></rect>
+                <path d="M9.2 6h5.6M10.5 18.5h3"></path>
+              </svg>
+            </span>
+            <span class="action-text">
+              <span class="action-title">下载安卓 APK</span>
+              <span class="action-meta">安卓安装包 · 44 KB</span>
+            </span>
+            <span class="action-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <p class="action-footnote">网页版免安装；安卓版适合放到桌面长期使用。</p>
+      </div>
 
-    <div class="tip">
-      <b>iPhone 用户</b>：用 Safari 打开网页版，点底部分享 →「添加到主屏幕」，就能像 App 一样打开。<br>
-      <b>安卓用户</b>：装 APK 时手机会问一次「允许安装未知应用」，允许即可。
-    </div>
-  </div>
-</div>
+      <div class="visual reply-enter delay-3" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="device">
+          <div class="screen">
+            <div class="screen-top">
+              <div class="mini-brand">
+                <span class="mini-mark">∫</span>
+                <span>高数题库</span>
+              </div>
+              <div class="streak">今日练习</div>
+            </div>
+            <div class="screen-kicker">微积分 · 选择题</div>
+            <div class="screen-title">继续上次的进度</div>
+
+            <div class="question-card">
+              <div class="question-meta">
+                <b>第 03 题</b>
+                <span>定积分</span>
+              </div>
+              <div class="formula">∫<sub>0</sub><sup>1</sup> x e<sup>x</sup> dx =</div>
+              <div class="option"><span>A</span>e − 1</div>
+              <div class="option active"><span>B</span>1</div>
+              <div class="option"><span>C</span>e + 1</div>
+            </div>
+
+            <div class="progress-card">
+              <div class="progress-copy">
+                <span>本周完成</span>
+                <span><b>42</b> 题</span>
+              </div>
+              <div class="progress-track"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card">
+          <small>分部积分</small>
+          <strong>∫u dv = uv − ∫v du</strong>
+        </div>
+
+        <div class="offline-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 12.5a7 7 0 0 1 14 0M8.2 16a4 4 0 0 1 7.6 0"></path>
+            <circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>
+            <b>断网也能用</b>
+            <span>题库保存在本地</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" aria-label="产品能力">
+      <div class="capabilities">
+        <article class="capability reply-enter delay-2">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4.5 5.2c3.1-1.2 5.6-.7 7.5.9v13.2c-1.9-1.6-4.4-2.1-7.5-.9V5.2Z"></path>
+              <path d="M19.5 5.2c-3.1-1.2-5.6-.7-7.5.9"></path>
+              <path d="M19.5 5.2v13.2c-3.1-1.2-5.6-.7-7.5.9"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>题库在本地</h2>
+            <p>题目随页面一起加载，不用反复等待</p>
+          </div>
+        </article>
+
+        <article class="capability reply-enter delay-3">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 12.5a7 7 0 0 1 14 0M8.2 16a4 4 0 0 1 7.6 0"></path>
+              <circle cx="12" cy="19.2" r=".9" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </div>
+          <div>
+            <h2>断网能用</h2>
+            <p>网络不稳定时，仍可继续做题</p>
+          </div>
+        </article>
+
+        <article class="capability reply-enter delay-4">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5Z"></path>
+              <path d="M8 4.5v15.3M11 9h4M11 12.5h4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>错题与档案</h2>
+            <p>保留错题和练习记录，方便回头复习</p>
+          </div>
+        </article>
+      </div>
+
+      <section class="install" aria-labelledby="install-title">
+        <div class="install-intro">
+          <div class="section-kicker">INSTALL GUIDE</div>
+          <h2 id="install-title">把它留在手机里</h2>
+          <p>网页版可以直接使用；想从桌面一键进入，可以按下面的方式添加或安装。</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide">
+            <div class="guide-head">
+              <span class="os-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.7 12.8c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.6.9-.8 0-1.9-.9-3.1-.8a4.6 4.6 0 0 0-3.9 2.4c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 3 2.3 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.3.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.8-1.1-2.8-3.8ZM14.3 5.8a4.2 4.2 0 0 0 1-3.1 4.3 4.3 0 0 0-2.8 1.5 4 4 0 0 0-1 3c1.1.1 2.2-.5 2.8-1.4Z"></path>
+                </svg>
+              </span>
+              <b>iPhone / iPad</b>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <span class="step-num">1</span>
+                <span>用 <strong>Safari</strong> 打开网页版</span>
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>
+                <span>点击底部或顶部的 <strong>“分享”</strong></span>
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>
+                <span>选择 <strong>“添加到主屏幕”</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide">
+            <div class="guide-head">
+              <span class="os-icon android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="m7.3 7.2-1.5-2M16.7 7.2l1.5-2"></path>
+                  <path d="M5.2 10.2h13.6a1 1 0 0 1 1 1v6.1a1 1 0 0 1-1 1H5.2a1 1 0 0 1-1-1v-6.1a1 1 0 0 1 1-1Z"></path>
+                  <circle cx="9" cy="13.3" r=".8" fill="currentColor" stroke="none"></circle>
+                  <circle cx="15" cy="13.3" r=".8" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+              <b>Android</b>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <span class="step-num">1</span>
+                <span>下载 <strong>44 KB</strong> 安卓安装包</span>
+              </div>
+              <div class="step">
+                <span class="step-num">2</span>
+                <span>首次安装时选择 <strong>“允许安装未知应用”</strong></span>
+              </div>
+              <div class="step">
+                <span class="step-num">3</span>
+                <span>返回安装界面，完成安装</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="android-tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 10.5v6M12 7.4v.2"></path>
+            </svg>
+            <span>安卓首次安装只需允许一次“安装未知应用”；这是系统对非应用商店安装包的常规提示。</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-sign"><i>∫</i> 高数题库 · 手机版</span>
+      <span>轻量页面 · 本地题库 · 随时练习</span>
+    </footer>
+  </main>
 </body>
 </html>

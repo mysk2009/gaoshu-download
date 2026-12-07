@@ -1,0 +1,43 @@
+name: Mirror setup exe to release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download from OSS
+        env:
+          OSS_URL: https://gaoshu-tiku.oss-cn-hangzhou.aliyuncs.com/GaoshuTiku-Setup.exe?OSSAccessKeyId=LTAI5t6eujLXyo8NerLS6C9S&Expires=2111965912&Signature=aJILgoz6eodYgkwEIBKhM09HAQ8%3D
+        run: |
+          curl -L --fail --retry 5 --retry-delay 5 -o setup.exe "$OSS_URL"
+          ls -l setup.exe
+          echo "size=$(stat -c%s setup.exe)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify size
+        run: |
+          SIZE=$(stat -c%s setup.exe)
+          echo "downloaded $SIZE bytes"
+          test "$SIZE" -eq 179768980 || { echo "size mismatch: $SIZE"; exit 1; }
+
+      - name: Delete old asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ID=$(gh api repos/${{ github.repository }}/releases/tags/v2.0 --jq '.assets[] | select(.name=="GaoshuTiku-Setup.exe") | .id' || true)
+          if [ -n "$ID" ]; then gh api -X DELETE repos/${{ github.repository }}/releases/assets/$ID; fi
+
+      - name: Upload new asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v2.0 setup.exe#GaoshuTiku-Setup.exe --clobber --repo ${{ github.repository }}
+
+      - name: Verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/${{ github.repository }}/releases/tags/v2.0 --jq '.assets[] | {name, size, state}'

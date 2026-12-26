@@ -2414,7 +2414,32 @@
         transition-duration: .01ms !important;
       }
     }
-  </style>
+  
+    .video-frame {
+      margin: 26px 0 0;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1280 / 800;
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .12);
+    }
+
+    .video-fallback {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--body);
+    }
+
+    @media (max-width: 720px) {
+      .video-frame video { border-radius: 12px; }
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -2435,6 +2460,7 @@
       <nav class="nav-links" aria-label="主导航">
         <a href="#download">下载</a>
         <a href="#install">安装说明</a>
+        <a href="#video">安装视频</a>
         <a href="#updates">更新机制</a>
         <a class="nav-action" href="#download">v1.0 · 三端下载</a>
       </nav>
@@ -2761,7 +2787,26 @@
         </div>
       </section>
 
-      <section class="section warning-section" aria-labelledby="warning-title">
+            <section class="section video-section" id="video" aria-labelledby="video-title">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Install Video</div>
+              <h2 id="video-title">安装演示，两分半看完</h2>
+            </div>
+            <p>从双击安装包、通过 Windows 提示，到首次启动和检查更新，一整段录屏，跟着做一遍就会装。</p>
+          </div>
+          <figure class="video-frame">
+            <video controls playsinline preload="metadata" poster="https://gaoshu-tiku.oss-cn-hangzhou.aliyuncs.com/install-demo-poster.jpg?OSSAccessKeyId=LTAI5t6eujLXyo8NerLS6C9S&amp;Expires=2113620632&amp;Signature=qlB6pgT579TzQ32hJFc1KuYTWCo%3D">
+              <source src="https://gaoshu-tiku.oss-cn-hangzhou.aliyuncs.com/install-demo.mp4?OSSAccessKeyId=LTAI5t6eujLXyo8NerLS6C9S&amp;Expires=2113620631&amp;Signature=tgVBRnqG%2Byt6kpm5nxi68L%2BY1Q4%3D" type="video/mp4">
+              你的浏览器不支持内嵌视频播放。
+            </video>
+            <figcaption class="video-fallback">看不了或想保存下来：<a href="https://gaoshu-tiku.oss-cn-hangzhou.aliyuncs.com/install-demo.mp4?OSSAccessKeyId=LTAI5t6eujLXyo8NerLS6C9S&amp;Expires=2113620631&amp;Signature=tgVBRnqG%2Byt6kpm5nxi68L%2BY1Q4%3D" target="_blank" rel="noopener">直接打开视频文件</a>（MP4，约 4.4 MB）。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+<section class="section warning-section" aria-labelledby="warning-title">
         <div class="shell">
           <div class="section-head">
             <div>
